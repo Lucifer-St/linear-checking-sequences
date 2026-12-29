@@ -1,0 +1,73 @@
+\section{From directed cycle words to a single open experiment}\label{sec:compile}
+
+The proof has to exclude machines in which none of the intended jumps land where expected. We first isolate the point at which a finite observation forces an actual permutation.
+
+\begin{lemma}[Open walks]\label{lem:walk}
+Let $r\ge1$ and let $\pi$ be a permutation of a colored set $X$ of $n$ points. Assume that all its length-$r$ forward color windows are distinct. From each cycle of length $\ell$, record $\ell+r$ consecutive colors, in its direction. Suppose these lists are reproduced by walks on the same colored set following one common partial function $g$, with arbitrary starting points. Then $g$ is total, is a permutation, and has the same directed color words as $\pi$.
+\end{lemma}
+
+\begin{proof}
+Take the first $\ell$ positions of each list. All $n$ positions have a full window starting there. Two equal points on the alleged walks would give equal windows, so these positions use every point exactly once. Match them by position to the reference points. The point at position $\ell+1$ (numbering from 1) also has a complete window. It must coincide with one of those $n$ points. Its window is that at position 1 of this list, so it is the point already seen there. The matching thus preserves the closing edge as well as every other edge. It preserves colors by construction.
+\end{proof}
+
+In particular, the maps in the lemma need not preserve colors along their own edges. It is the correspondence \emph{between} their walks that preserves colors. We will apply the lemma to endpoints of steps. Producing the first endpoint may involve starting a step at a completely unknown state.
+
+\subsection{Counter layout}
+Let $\alpha$ be the named cycle of Theorem~\ref{thm:grid}. We describe a layout with one block for each name, in the order of $\alpha$. Write $s_i$ for the start of block $i$. The physical states in all the blocks form a single cycle on input 0, with successor $C_0$. The output at each such transition is a bit of a circular string.
+
+The string is a cyclic concatenation of records $P_i Z_i$. The word $P_i$ is a prefix-free code for the color of $i$ and the length of the following spacer $Z_i$. More precisely, the codebook is prefix-free, and distinct names may carry the same code. The start $s_i$ is immediately \emph{after} $P_i$, so the physical block from $s_i$ to $s_{\alpha i}$ carries $Z_i P_{\alpha i}$. A marker at the front of every code occurs nowhere else. Outside a possible single inserted interval, all record lengths and code lengths are bounded by absolute constants. Specific binary codes and the treatment of the insertion are given in Section~\ref{sec:cost}.
+
+Suppose that all length-$W$ counter windows distinguish their starting states. Apply $0^{k+W}$. The first $k$ source states of any passing machine have distinct $W$-symbol responses, hence exhaust its state bound. The window at time $k$ equals that at time zero, forcing the return to the initial state. Thus the whole 0-column and all state names relative to the root are determined. In particular the counter identifies every code position in a candidate. This step uses the actual initial state of the reference, which will be specified below.
+
+\subsection{Two tests of each layer}
+Let $d$ be a fixed positive integer, at most the length of every physical block. The positions $C_0^j s_i$, for $0\le j<d$, are the main positions. Layer $j$ consists of this offset in every block. For each layer the reference 1-transition at $C_0^j s_i$ has destination the beginning of $P_{\beta i}$. Its output bit is free. Different layers test different cells, so a competitor could choose different destination maps on the different layers.
+
+For clarity, $0^{|P_y|}$ below denotes reading the code on the counter by applying zeros. The records of the two tests are specified by the following steps from $s_i$, where $y=\beta i$.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Test & Input of a step & Final position\\
+\midrule
+Basic & $0^j\,1\,0^{|P_y|}$ & $s_y$\\
+Extended & $0^j\,1\,0^{|P_y|}\,0^{|Z_y|}\,0^{|P_{\alpha y}|}$ & $s_{\alpha y}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+As Figure~\ref{fig:layout} illustrates, both tests read a complete code immediately after the 1-transition. A basic step stops there. An extended step skips the spacer and reads the next complete code as well. The prescribed lengths are computed on the reference before testing. The fact that the code determines how far to continue is used solely to prove determinism on competing walks.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(316,86)
+\linethickness{1.12pt}
+\put(6,35){\framebox(91,22){code $P_y$}}
+\put(97,35){\framebox(92,22){spacer $Z_y$}}
+\put(189,35){\framebox(116,22){code $P_{\alpha y}$}}
+\put(6,58){\line(0,1){6}}
+\put(6,64){\makebox(0,12)[l]{\small jump lands here}}
+\put(97,30){\line(0,1){5}}
+\put(305,30){\line(0,1){5}}
+\put(97,14){\makebox(0,12){\small $s_y$}}
+\put(305,14){\makebox(0,12){\small $s_{\alpha y}$}}
+\put(97,6){\line(1,0){208}}
+\put(97,3){\line(0,1){6}}
+\put(305,3){\line(0,1){6}}
+\put(201,10){\makebox(0,12){\small one physical block}}
+\end{picture}
+\caption{Two observations of the same jump. The basic step ends at $s_y$. The extended step crosses the full block and ends at $s_{\alpha y}$. A spacer can be empty.}\label{fig:layout}
+\end{figure}
+
+For a fixed layer and test, choose one representative per cycle of the reference action ($\beta$ or $S$). For each representative prescribe $\ell+r$ steps from it, where $\ell$ is its cycle length. Call this a \emph{run}. The reference reaches the chosen representative at the start of each run by construction. At this stage we impose no such requirement on the competitor.
+
+\begin{lemma}\label{lem:both}
+Once the 0-column is fixed, the responses within the prescribed runs determine all main 1-transitions, regardless of how the runs are connected.
+\end{lemma}
+
+\begin{proof}
+Every observed 1-transition within a step is followed by a marker. The known counter forces its destination to be a code start. Prefix freedom forces exactly the intended code length and the decoded information. Thus each completed step ends at a block start, even if its initial state was misaligned. The endpoint color is read from the last code. Two occurrences starting at the same block start in one layer and test must give the same endpoint. In the extended test the first code fixes the length to skip, and the next code again has a unique end.
+
+The sequence of \emph{endpoints} in each run therefore follows a common partial function. Its first color corresponds to the successor of the reference representative. Lemma~\ref{lem:walk} applies in this cyclic phase. The basic test gives a permutation $f$ of the block starts with the directed color words of $\beta$. Each block start is actually used as a source, because the closing edge is observed. Thus the 1-transition at offset $j$ there leads to the beginning of $P_{f i}$, meaning the physical occurrence immediately before $s_{f i}$, even when several code strings are identical.
+
+The extended test has action $\alpha f$ on these same named starts. Applying the lemma again gives exactly the color words of $S$. Theorem~\ref{thm:grid} forces $f=\beta$. Now each of the first $\ell$ endpoints in a basic run is identified by its length-$r$ color window in the known permutation. Even the $\ell$th has a following step. The 1-output in that step is therefore known at the named offset of its source block. These sources cover the whole layer. Repeat for all layers.
+\end{proof}

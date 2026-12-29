@@ -1,0 +1,163 @@
+\section{Using a carry as one of the readings}\label{sec:carry}
+
+We first obtain a coefficient of 13, then reduce it to 11 in Section~\ref{sec:eight}. We trade the freedom to choose the outputs on input 1 for a shorter word. In the basic test, successive 1's will record the carries of addition on a cyclic row. In the extended test, each 1 is followed by a counter advance of typically ten positions in the first version and eight in the second. Both tests will go around each cycle just once. This time we certify both ends of a run by counter windows.
+
+\subsection{The permutations and their small exceptional sets}
+Put $d=10$, $H=\log k$, $Y=H^{12}$. Choose an integer $m$ with no prime divisor at most $Y$ in the interval
+\[
+ (1-2H^{-6})\sqrt{k/d}\le m\le(1-H^{-6})\sqrt{k/d}.
+\]
+Here and below $k$ is sufficiently large. To see existence, write $D$ for the interval length. Apply inclusion-exclusion on the primes up to $Y$, truncating after an odd number ${J_{\mathrm{s}}}$ of factors, with $100\log Y\le {J_{\mathrm{s}}}<100\log Y+2$. This gives a lower bound by the alternating binomial identity applied at each integer. Replacing each count of multiples by $D$ divided by the modulus costs at most $2({J_{\mathrm{s}}}+1)Y^{J_{\mathrm{s}}}=k^{o(1)}$ in total. In the density sum the omitted terms have total absolute value at most
+\[
+ \sum_{j>{J_{\mathrm{s}}}}(\log Y)^j/j!<Y^{-2},
+\]
+since $\sum_{2\le i\le Y}1/i\le\log Y$ and $j!\ge(j/e)^j$. The full product is at least $\prod_{i=2}^{\lfloor Y\rfloor}(1-1/i)=1/\lfloor Y\rfloor$. The resulting lower bound is positive.
+
+Set $s=dm$. Use a base square of blocks $(A,B)$, $0\le A,B<m$. Delete the rows $B$ for which $\gcd(dB+1,s)>1$. Each prime $p$ of $m$ excludes $m/p$ rows, as $p>d$. Thus $O(m/H^{11})$ rows are lost. Each remaining block has $d$ \emph{main} positions, indexed by $0\le j<d$. With $n$ blocks we have
+\[
+ N=dn,\qquad P=k-N=\Theta(k/H^6).
+\]
+For a main position $x=(A,B,j)$ put
+\[
+ t_x=dA+j,\quad a_x=2t_x,\quad b_x=dB+1,\quad c_x=-a_x-b_x.
+\]
+On input 1 the reference jumps to $\beta x$ in the same row with $t_{\beta x}=t_x+b_x\bmod s$. Its output is the bit $T_x/(2s)$ where
+\begin{equation}\label{eq:carry}
+ T_x=a_x+2b_x-a_{\beta x}\in\{0,2s\}.
+\end{equation}
+The permutation $\beta$ has one cycle of length $s$ in each retained row.
+
+Start with $R_0(A,B)=(A,B+4A)$ modulo $m$. In its cycle lists erase the deleted blocks, skipping empty lists. Join the surviving lists by swapping images to obtain a single cycle $R$. Write $\alpha=R^{-1}$. Lift both maps to main positions by preserving $j$, and put $S=\alpha\beta$. In this construction $\alpha$ has $d$ cycles on main positions. The physical 0-column will still be a single cycle.
+
+\begin{lemma}\label{lem:scarce}
+The number of cycles of $S$ and the number of surviving blocks where $R$ differs from $R_0$ are both $O(k/H^{11})$.
+\end{lemma}
+
+\begin{proof}
+Before deletion, extend the same modular addition to every row, including those where it has shorter cycles. On the base coordinates its action is $(A,B)\mapsto(A+B+[j=d-1],B)$, advancing the phase $j$ by one modulo $d$. Hence $S_0=R_0^{-1}\beta$ is affine for each phase, with common linear part
+\[
+ M=\begin{pmatrix}1&1\\-4&-3\end{pmatrix}=-I+J_0,\qquad J_0^2=0.
+\]
+The linear part after $\ell$ steps is $M^\ell$. For odd $\ell$, $M^\ell-I$ has determinant 4, a unit modulo $m$. For even $\ell$ it is $-\ell J_0$, whose kernel has size $m\gcd(m,\ell)$ since $J_0$ has rows $(2,1),(-4,-2)$. These kernel sizes bound the number of fixed points per phase, including in the presence of translations. For $R_0^\ell$ the corresponding count on blocks is $m\gcd(m,4\ell)=m\gcd(m,\ell)$.
+
+Summing up to $k^{1/8}$ bounds the number of points on short cycles by $O(k^{3/4})$. Longer cycles number $O(k^{7/8})$. Deletion changes at most one surviving predecessor per deleted block and does not increase the cycle count of $R_0$. Joining costs $O(k^{7/8})$ swaps. Consequently $R$ differs on $O(k/H^{11})$ blocks. Extend it by fixed points on deleted blocks. Its inverse then differs from $R_0^{-1}$ on at most the same order of blocks. Composing with $\beta$ changes $O(k/H^{11})$ arrows, which costs at most that many transpositions. The resulting permutation preserves the retained set, proving the claim.
+\end{proof}
+
+\subsection{Labels on counter advances}
+List the blocks in $\alpha$ order, with indices modulo $n$. Between consecutive blocks $i,i+1$ leave either no gap or a gap of size $g$ or $g+1$, where
+\[
+ w=\lceil\logtwo m\rceil,\qquad g=47+26(1+4w).
+\]
+A boundary with a gap is called special. Advancing from $x$ in block $i$ to $y=\alpha x$ in block $i+1$ takes $d$ zeros plus the gap length. Label this advance at its destination by
+\begin{equation}\label{eq:edge}
+ \lambda_y=\begin{cases}2&\text{special},\\1&\text{ordinary},\end{cases}
+ \quad U_y=\lambda_y a_{Ry}-a_y,\quad V_y=b_{Ry}-a_{Ry}+\lambda_y c_y .
+\end{equation}
+The symbol $\lambda_y$ here is a scalar weight. If $R$ has changed at a block, its incoming boundary in the $\alpha$ order is required to be special. At an ordinary boundary, using $(A,B,j)$ for $y$, we therefore have
+\[
+ h=\left\lfloor(B+4A)/m\right\rfloor\in\{0,\ldots,4\},\qquad
+ U_y=0,\quad V_y=-dmh-4j .
+\]
+Write $L_i=h+1$ in this case and $L_i=0$ at a special boundary.
+
+Choose one representative of each cycle of $\beta$ and of $S$. Set
+\[
+ p=\lceil\logtwo n\rceil,\qquad W=(3p+4)(d+g+1).
+\]
+For each representative mark the boundary immediately preceding its block, the boundary following it and those following the next $W+3$ blocks as special. Include the changes of $R$ required above. By Lemma~\ref{lem:scarce}, this uses $O(k/H^9)$ boundaries.
+Complete the selection arbitrarily to $M_*=\lfloor P/g\rfloor=\Theta(k/H^7)$ special boundaries and use the longer size on $P-gM_*<g$ of them. Thus the counter has exactly $k$ positions.
+
+\subsection{Reading a boundary without knowing the landing position}
+Let $e_0,\ldots,e_{n-1}$ be the first $n$ symbols of a binary de Bruijn cycle of order $p$. Use the following output bits in a block. Subscripts 3 mean three-bit binary representations, most significant bit first.
+\begin{equation}\label{eq:ten}
+\begin{aligned}
+ C(u,v,e)&=[F(u)]_3\,0e01\,[G(v)]_3,\qquad
+ \text{block }i=C(L_{i-1},L_i,e_i),\\
+ F&=(0,2,3,1,5,4),\qquad G=(0,6,7,5,1,4).
+\end{aligned}
+\end{equation}
+The arrays start at index zero. In a gap write $0^{13}1\,0^{32}1$, followed by the long-size flag and the two ordered block addresses $(A,B)$ flanking the gap. Each coordinate has $w$ bits. Encode each of these $1+4w$ bits by $0^{12}1\,0^{13}$ for zero and $0^{13}1\,0^{12}$ for one. Append a zero in a long gap.
+
+\begin{lemma}\label{lem:decode}
+From the bits of a counter advance starting at a main position one can certify, against an arbitrary physical start, that the start is main. The bits determine the phase, the length to advance and the triple in~\eqref{eq:edge}. At a special boundary they also give the two block addresses. All physical length-$W$ windows are distinct.
+\end{lemma}
+
+\begin{proof}
+For an ordinary boundary the first ten bits give the outgoing label and phase. Here is the entire finite check of this coding fact. Indices start at zero and $B[j:j+10]$ denotes ten consecutive bits.
+\begin{quote}\small
+Initialize $D(z)=\varnothing$ for all ten-bit words $z$.\\
+For $u,v,w'\in\{0,\ldots,5\}$ and $a,b\in\{0,1\}$, form\\
+\hspace*{1em}$B=C(u,v,a)\,0^{12[v=0]}\,C(v,w',b)$.\\
+\hspace*{1em}For $0\le j<10+12[v=0]$, set $z=B[j:j+10]$.\\
+\hspace*{2em}Insert $(v,j)$ into $D(z)$ if $v>0$, and $*$ otherwise.
+\end{quote}
+Of the 1024 entries, 220 contain a pair. Each of these has size one and its index word has at least two ones. These counts follow by the displayed loops over $7200$ ordinary and $3168$ exceptional windows. The inserted twelve zeros suffice to check both ends of every real gap. Windows wholly inside a gap have at most one 1. Thus ordinary observations cannot be imitated at any other type of start.
+
+The pattern $1\,0^{32}1$ occurs exactly once per gap, at offset 13. Indeed consecutive data ones have at most 26 zeros between them, the end padding has at most 14 zeros, and every block has a 1 at offset 6. There is no other run of exactly 32 zeros. A special observation contains the entire gap. The pattern begins at offset $d-j+13$, fixing the start at phase $j$ of the preceding block. Reading the flag and addresses determines all remaining information.
+
+Finally compare two equal $W$-windows. Advance in the first to a block start in at most $d+g+1$ steps. The same offset in the second must also start a block, by the decoding just proved. Repeated decoding aligns at least $3p$ complete blocks and hence their $e$ bits. Since $n>3p$ for large $k$, the two lists cross the truncation seam of the de Bruijn word at most once each. Cutting at both seams leaves a common piece of length at least $p$, which identifies its original index. The physical positions there coincide, and the counter is invertible.
+\end{proof}
+
+\subsection{One lap and two endpoint checks}
+For each representative prescribe a run from it back to itself. For $\beta$ use $1^s$. For $S$ use one lap of steps, each step consisting of a 1 from $x$ followed by the zeros advancing from $\beta x$ to $Sx$. Immediately after each run prescribe $0^W$. All lengths are computed in advance.
+
+We describe how to concatenate these runs. Use the root $W$ counter steps before the first representative, and start with $0^{k+W}$. After the $W$ zeros following a run, locate the block containing the current position, counting the following gap as part of a block. Go forward by zeros to a reserved position in the gap of the \emph{next} block. At this position apply $1\,0^W$, setting the 1-target to be $W$ positions before the next representative.
+
+These reservations can be made distinct. The block found after $W$ zeros and its successor both have gaps by the marking rule. The extra zero advance is $O(g)$. To bound contention, translate the initial positions of the representative blocks forward by $W$. These translated positions have circular spacing at least $d+g$. Each endpoint after $W$ zeros is within $d-1$ forward positions of its translated block start. A block with its gap has length at most $d+g+1$, and extending it backwards by $d-1$ still gives length less than $2(d+g)$.
+ Hence it receives endpoints from at most two representative blocks, each containing at most $2d$ representatives counted with multiplicity. The next gap has room since $g>4d$.
+
+The last reservation leads to a list of all gap positions other than reservations, tested successively by $1\,0^W$ as in Section~\ref{sec:cost}. Use arbitrary fixed outputs there and at reservations. The final destination after the last $W$ zeros is arbitrary.
+
+In a passing machine the prefix determines the entire counter. Each run therefore starts and ends at its named representative. Indeed its preceding and following $W$ zero observations each fix the state where those zeros begin. This uses no information about the sources of the intervening jumps.
+
+\begin{lemma}\label{lem:lap}
+The 1-transitions of a passing machine restrict to a permutation $f$ on the main positions. Put $T'_x=2s$ times the candidate's 1-output there. The following two multisets of cyclic readings agree with the reference:
+\begin{enumerate}
+\item the values $T'_x$ along $f$,
+\item the edge records $(T'_x,\lambda_y,U_y,V_y)$ along $x\mapsto y=\alpha f x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider the $S$ runs first. Each 1 lands at a main position by Lemma~\ref{lem:decode}, and the following zeros advance by $\alpha$ to the phase and label certified by the response. Include the phase and, at a special boundary, the ordered addresses in the observation for now. The actual walks close on the main positions. If two source occurrences coincide, their infinite periodic continuations have identical observations. Indeed the same 1 leads to the same landing, and the decoded advance from that landing is deterministic. This also holds across a closing edge, by repeating the closed walk in the argument.
+
+In the reference every $S$ cycle has a special incoming advance at its representative. Its ordered addresses and phase identify a single destination globally. Equal infinite observations must agree up to and including such a mark. Inverting the reference permutation back from there shows the two reference sources coincide. Thus the $N$ source occurrences in the first laps are distinct also in the candidate. They exhaust the main set, and the closed walks give a permutation $\alpha f$ on it. Hence $f$ itself is a permutation. Dropping the extra labels gives the second asserted reading.
+
+Each basic run now follows $f$ and returns after $s$ steps. In a reference row the output contains exactly $b_x$ ones by telescoping~\eqref{eq:carry}. Since $\gcd(b_x,s)=1$, this cyclic bit word cannot be a proper power. The candidate cycle therefore has length $s$. Different rows have different counts and cannot occupy the same cycle. This accounts for all $N$ positions and proves the first assertion.
+\end{proof}
+
+\subsection{Reconciling the two readings}
+Here the labels on the unknown 1-column need not be known by name, and the row addition has multiplier one. We explain why the certificate still works. Keep the named $a$ and boundary data fixed. In this paragraph $b,c$ denote trial values for the candidate. Assign to each $f$ cycle the constant $b$ equal to the mean of $T'_x/2$ around it. This agrees with the original $b$ for the reference. On cycles of $\alpha f$ solve
+\begin{equation}\label{eq:newc}
+ -\lambda_y c_y+V_y=c_x+T'_x,\qquad y=\alpha f x.
+\end{equation}
+The product of absolute multipliers in the forward recurrence is at most $1/2$ because every recorded cycle contains a special boundary. Thus the solution exists and is unique. For the reference it is $c_x=-a_x-b_x$, by~\eqref{eq:carry} and~\eqref{eq:edge}.
+
+Take white coordinates $A_x=a_x$, $B_x=-b_x$, $C_{Rx}=-\lambda_x c_x+V_x$. Define $E$ by the same two sums of squares as in Lemma~\ref{lem:energy}. Then
+\begin{equation}\label{eq:newE}
+\begin{aligned}
+ E={}&\sum_x [2a_x^2+2a_{Rx}V_x]
+     +\sum_x [2b_x^2-2b_xT'_x]\\
+   &+\sum_x [c_x^2+(c_x+T'_x)^2-2U_xc_x].
+\end{aligned}
+\end{equation}
+Indeed the $ab$ terms cancel on the identity matching. For the $ac$ terms use $\lambda_x a_{Rx}=a_x+U_x$. The $bc$ terms reduce to $-2b_x T'_x$ since $b_{fx}=b_x$ and $C_{fx}=c_x+T'_x$. Use the latter expression also for the white $C$ squares. The first sum is named, the second is known on $f$ words, and the last is known on $\alpha f$ words. There $U_x$ comes from the incoming edge and $T'_x$ from the outgoing edge.
+
+For the reference both squares vanish at each name. By Lemma~\ref{lem:lap} the same holds for the candidate. Thus $c_x=-a_x-b_x$ and
+\[
+ b_{Rx}-a_{Rx}=\lambda_x(a_x+b_x)+V_x .
+\]
+The difference of two possible $b$ assignments is multiplied by $\lambda_x$ on passage from $x$ to $Rx$. Every phase encounters a special boundary, so the difference vanishes everywhere. The $b$ and $c$ values therefore equal their reference values by name. At $z=fx$ we obtain
+\[
+ b_z=b_x,\qquad a_z=a_x+2b_x-T'_x .
+\]
+The range $0\le a_z<2s$ fixes the choice between $T'_x=0$ and $2s$. The two coordinates specify exactly $\beta x$. All main transitions and outputs have been recovered. Starting from the root, replaying each reservation and each remaining gap test fixes its target by the following $W$ zeros, completing the table.
+
+\subsection{Accounting}
+The initial counter test costs $k+W$. The basic laps cost $N$. The extended laps cost $(1+d)N+dP$, because each main landing is used once and each gap is crossed once per phase. There are $O(k/H^{11})$ runs, each incurring $O(W+g)$ extra steps. Gap tests, including the reservations, cost $P(1+W)$. As $W=O(H^2)$, the total is at most
+\[
+ k+(d+2)N+O(k/H^4)=13k+O(k/H^4) .
+\]
+Each main 1-cell is used twice and every other 1-cell once. An extended step always follows its 1 by a zero, and a basic step follows it by a 1 except at the end of each row. 
+
+\input{eight}

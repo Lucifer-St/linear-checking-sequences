@@ -1,0 +1,55 @@
+\subsection{Reducing the advance to eight positions}\label{sec:eight}
+The ten-bit code allowed all neighboring labels and carried one unrestricted address bit per block. A shear constrains adjacent labels, and a smaller number of address bits suffices. We give the changes in detail since reducing the advance also changes the cost of synchronization.
+
+Use $d=8$, $Y=H^{30}$ and $J=\lceil H^8\rceil$. The interval argument still applies. The number of lost rows is $O(m/H^{29})$, so the bound in Lemma~\ref{lem:scarce} becomes $O(k/H^{29})$. Write $K=k/H^{29}$. The formulas for $s,N,P,g,p$ and the boundary labels are unchanged. Set
+\[
+ W= d\big(30(p+2)(J+2)+5\big)+4(g+1)=O(H^9).
+\]
+Mark as before, including the $W+3$ following blocks. Also mark the outgoing boundary of each block in a column $A$ for which $4A/m$ has distance less than $1/J$ from an integer. This adds $O(k/J+m)$ marks. The total $O(KW+k/J+m)$ is smaller than $M_*=\lfloor P/g\rfloor$. Fill to $M_*$ by taking unmarked boundaries in order from index zero, and distribute the long gaps as before.
+
+There are only $O(K)$ maximal consecutive strings of special boundaries in the cyclic list. The marks around representatives are $O(K)$ intervals, and changed arrows contribute at most $O(K)$ more. The column condition can change only across a changed arrow since $R_0$ preserves $A$. The filling procedure takes the union with one interval. This count will let us use a long synchronization window sparingly.
+
+\paragraph{Local code.}
+Across consecutive ordinary boundaries, $A$ is constant, so the labels differ by at most one. Call index $i$ eligible if $L_i\in\{2,4\}$ and $L_{i-1}\ne0$. Put $e_i=0$ elsewhere. In order from index zero, assign to the eligible indices the successive bits of the stream
+\[
+ 010x_0 00\ \ 010x_1 00\ \ 010x_2 00\ \cdots ,
+\]
+where $x_0,x_1,\ldots$ follow a binary de Bruijn cycle of order $p$. Truncate at the last eligible index and set that final bit to zero as well. There are no adjacent ones, even across the seam. Now use
+\[
+ C(u,v,e)=[F(u)]_3\,1e\,[G(v)]_3,\qquad
+ F=(0,3,2,1,4,7),\quad G=(0,1,3,6,4,5).
+\]
+Run the finite check in Lemma~\ref{lem:decode} with length eight throughout, leaving the twelve inserted zeros unchanged. For $v>0$ require
+\begin{align*}
+ & (u=0\ \text{or}\ |u-v|\le1),\quad (w'=0\ \text{or}\ |w'-v|\le1),\quad ab=0,\\
+ & a=1\ \Longrightarrow\ u\ne0,\ v\in\{2,4\},\qquad
+ b=1\ \Longrightarrow\ w'\in\{2,4\}.
+\end{align*}
+For $v=0$ require $a=b=0$. There are 896 ordinary windows and 720 exceptional ones. Exactly 118 entries contain a pair, each such entry has size one, and the corresponding words have at least two ones. Hence the same landing and phase test works, with offset 3 now providing a fixed one in each block. The special observation still gives absolute addresses.
+
+\paragraph{Uniqueness of long windows.}
+Consider $J+2$ consecutive ordinary boundaries. The last $J+1$ include an eligible index. Indeed put $\rho=4A/m-\lfloor4A/m\rfloor$, so $1/J\le\rho\le1-1/J$. As the row number moves from $B$ to $B'$ along $\alpha$, we have $B=B'+4A-mh$. Summing over those $J+1$ steps shows that the number with $h=\lceil4A/m\rceil$ differs from $(J+1)\rho$ by less than one. Both possible values of $h$ occur, and one is odd.
+
+Compare two equal $W$-windows. Align a block start as in Lemma~\ref{lem:decode}. Read $30(p+2)(J+2)$ successive advances or stop at the first special one. The prescribed $W$ covers the initial displacement and these advances, including one gap. A special observation locates both positions uniquely. Otherwise there are at least $30(p+2)$ common eligible indices, determined by the ordinary labels alone, using only indices whose preceding label has been read. The extracted streams are identical. Each extraction traverses fewer than $n$ consecutive blocks and crosses at most one truncation seam. Omit the possibly altered final bit of each stream if encountered. This cuts the comparison into at most three pieces. Keep one of length at least $10(p+2)-1$. In the six-bit pattern $010x00$, the fixed one rules out every nonzero phase difference modulo six. For a difference of two it may face a variable bit, but the fixed one of the other copy then faces a fixed zero. This aligns at least $p$ complete groups. The $p$ data bits determine the group index since fewer than $2^p$ groups are used. Thus a common eligible index has the same absolute rank and gives the same physical position. Inverting the counter proves the claim.
+
+\paragraph{Shorter checks inside a string of gaps.}
+Keep the two full endpoint checks on each run. When routing to a list position $z$ in a gap whose immediately preceding block boundary also has a gap, put $W_z=2(g+1)+d$. The $W_z$ bits immediately preceding $z$ contain the entire previous gap. Its marker and addresses specify a unique position on the physical counter. Thus setting the jump target to $W_z$ positions before $z$ and following it by $W_z$ zeros uniquely certifies the target. For all other list destinations keep $W$ zeros. For the last jump choose a destination certified with $W$ zeros. These changes only affect routing after the runs. In particular Lemma~\ref{lem:lap} and the recovery by~\eqref{eq:newE} apply unchanged.
+
+There are $O(K)$ runs and only $O(K(g+1))$ positions in the first gaps of strings. The new total is at most
+\[
+ k+(d+2)N+dP+O\big(KgW+Pg+W\big)=\UpperBound .
+\]
+Here $Pg=O(k/H^5)$, and $KgW=O(k/H^{19})$. The visits of all 1-cells are unchanged in form. This proves the length and visit bounds.
+
+\paragraph{Many machines with the same input.}
+Even at this cost, one word checks $2^{\Omega(k)}$ distinct machines. There are $\Omega(k)$ eligible indices. Indeed consider destination blocks in the rectangle
+\[
+ 5m/16\le A<3m/8,\qquad 0\le B<m/2.
+\]
+Here $h=1$. Deletion of rows and exclusion of indices with either of the two relevant boundaries special remove only $o(k)$ of the $m^2/32+O(m)$ blocks. Thus the number $t$ of complete groups $010x_i00$ is $\Omega(k)$.
+
+Put $D=2^p=\Theta(k)$. There are $2^{D/2-p}$ binary de Bruijn cycles of order $p$ up to rotation~\cite[p.~758]{debruijn}. Let $A_*$ count the distinct length-$t$ prefixes available over all cycles and starting positions. Choose a linear representative of each cycle and cut it into successive pieces of length $t$, possibly shortening the last one. Each piece has at most $A_*$ choices since any short final piece can be extended cyclically. Consequently
+\[
+ A_*^{\lceil D/t\rceil}\ge 2^{D/2-p},\qquad A_*=2^{\Omega(k)}.
+\]
+The input, including the routing lengths, and the root depend only on the permutations and the gap placement. Each different prefix changes the counter outputs in a complete group. The rooted counter fixes every position, so distinct prefixes give nonisomorphic tables.

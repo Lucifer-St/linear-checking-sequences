@@ -1,0 +1,67 @@
+\section{A constant alphabet on square grids}\label{sec:grid}
+
+The preceding certificate would be of limited use here if recording one color took $\Theta(\log |X|)$ bits. We now bound the alphabet and, independently, the amount of cyclic overlap needed to certify the readings.
+
+\begin{theorem}\label{thm:grid}
+For every odd $m\ge3$, put $n=m^2$ and let $\alpha$ be a prescribed $n$-cycle. There are a coloring $\chi$ with at most $4100$ colors and a permutation $\beta$ such that the two readings~\eqref{eq:problem} of $f=\beta$ determine $\beta$ uniquely. Within each of the three families $\alpha,\beta,\alpha\beta$, the length-$r$ forward color windows at all $n$ starts are pairwise distinct for
+\[
+ r=1+\lceil\logtwo m\rceil.
+\]
+A window can wind around a short cycle more than once. The distinctness holds across different cycles of the same family.
+\end{theorem}
+
+\subsection{Constructing the matchings}
+Use the points $(a,b)$ of $\{0,\ldots,m-1\}^2$. For the next two maps only, work modulo $m$, so that $1/2$ denotes the inverse of 2. Start with the permutations given on column vectors by
+\begin{equation}\label{eq:grid}
+ R_0=\begin{pmatrix}1/2&0\\5/2&2\end{pmatrix},
+ \qquad F=\begin{pmatrix}1/2&5/2\\0&2\end{pmatrix}.
+\end{equation}
+Both determinants are one. We use the same matrix symbols over the rationals when discussing differences of ordinary coordinates below.
+
+We require $R^{-1}$ to be one cycle. The following elementary splicing procedure controls the size of the correction even if the original permutation has many cycles.
+
+\begin{lemma}\label{lem:splice}
+For any permutation $R_0$ of the grid there is an $n$-cycle $R$ obtained by $\numcyc(R_0)-1$ transpositions of output values, with
+\[
+ \|Rx-R_0x\|_1\le4
+\]
+in ordinary coordinates for every $x$. Here $\numcyc$ counts cycles including fixed points.
+\end{lemma}
+
+\begin{proof}
+Use the horizontal and vertical nearest-neighbor edges of the grid without wraparound. Split them into four matchings by direction and parity of the smaller coordinate in that direction. Scan the matchings one at a time. For each edge $\{i,j\}$ whose endpoints are in distinct current cycles, left-compose the permutation with the transposition $(i\,j)$. Exchanging those two images joins the cycles. A pair of points in the same cycle stays in the same cycle after every later operation. At the end all neighbors are in the same cycle, so connectivity gives a single cycle. During any matching an image moves at most one grid step.
+\end{proof}
+
+Take $\alpha=R^{-1}$ and $\beta=F$, and name the points by traversal of $\alpha$ to realize the prescribed cycle. Use ordinary integer representatives for all remaining definitions. At $x$ set $c_x=-a_x-b_x$, and assign color
+\begin{equation}\label{eq:colors}
+\begin{aligned}
+ U_x&=2a_{Rx}-a_x, & V_x&=b_{Rx}-a_{Rx}+2c_x,\\
+ D_x&=2b_x-b_{Fx}, & T_x&=2(b_{Fx}-a_{Fx})-c_x .
+\end{aligned}
+\end{equation}
+With $(A_x,B_x,C_x)=(a_x,-b_x,b_x-a_x)$ these satisfy Table~\ref{tab:match}. Both coordinate sums vanish. Distinctness is automatic from the grid. Theorem~\ref{thm:named} proves uniqueness.
+
+To count colors, first use $R_0$ in~\eqref{eq:colors}. Each entry is a multiple of $m$, by~\eqref{eq:grid}. Dividing by $m$ gives entries in the respective sets
+\begin{equation}\label{eq:palette}
+ \{0,1\},\quad\{-4,-3,-2,-1,0\},\quad
+ \{0,1\},\quad\{-1,0,1,2,3\}.
+\end{equation}
+For instance $-(5m-5)\le b_{R_0x}-a_{R_0x}+2c_x\le m-1$. A displacement $(i,j)$ of the image adds $(2i,j-i,0,0)$ to the original tuple. The integer diamond $|i|+|j|\le4$ has 41 points. Thus at most $100\cdot41$ colors are needed. The whole palette can be ordered in advance given $m$. Its entries may be large integers, but its indices have constant bit length.
+
+\subsection{Distinguishing the positions}
+Consider two identical windows within one family. For each of the $r-1$ steps, subtract the actual coordinate vectors at the two positions. The affine terms cancel. For instance the step from $x$ to $\alpha F x$ applies the map $F$ with its translation prescribed by the color at $x$, then the inverse of the $R$ map with translation prescribed by the color at the destination. Write $M_R,M_F$ for the two rational matrices of~\eqref{eq:grid}. Explicitly,
+\[
+ Rx=M_Rx+\begin{pmatrix}U_x/2\\U_x/2+V_x\end{pmatrix},
+ \qquad
+ Fx=M_Fx+
+ \begin{pmatrix}-D_x-T_x/2\\-D_x\end{pmatrix},
+\]
+where the linear parts are the two ordinary matrices in~\eqref{eq:grid}. The modular reductions and the changes made by the splice are already accounted for in the translations.
+
+For $\alpha$ the difference evolves by $M_R^{-1}$. Its first component doubles, so equality of the windows forces that component to vanish, as $2^{r-1}>m-1$. The second component then halves, and the same argument backward gives zero since every component is an integer. For $\beta$ use $M_F$ with the two roles interchanged. For $S$ the difference matrix is
+\[
+ M_R^{-1}M_F=\begin{pmatrix}1&5\\-5/4&-21/4\end{pmatrix}.
+\]
+The left eigenvectors $(1,4)$ and $(1,1)$ have eigenvalues $-4$ and $-1/4$. Their projections are integers of absolute value at most $5(m-1)$. For $m\ge5$ we have $4^{r-1}\ge m^2>5(m-1)$, and for $m=3$ the left side is 16. Applying the expanding projection forward and the contracting projection backward gives equality of the two points. This proves Theorem~\ref{thm:grid}.
+
+There is also a simple obstruction to a naive reading of the theorem. A fixed coloring with $p$ colors has at most $p^{2n}2^{2n}$ possible pairs of readings, by writing two linear color strings with end-of-cycle flags in some canonical order. Thus at most $(2p)^{2n}$ of the $n!$ permutations can be uniquely determined. The choice of a special permutation is indispensable.

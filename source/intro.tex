@@ -1,0 +1,64 @@
+\section{Introduction}\label{sec:intro}
+
+How short can an experiment be if one may design both the machine and the experiment? Consider a device with two input symbols, two output symbols, and a designated start state. An observer supplies one word, records one response, and has no access to the states. The observer knows an upper bound on the number of states. We ask when the record determines the entire transition and output table, up to renaming the states.
+
+There are two conflicting estimates for the length. A machine with $k$ states has $2k$ transitions, each of which must be exercised. On the other hand, a binary response that distinguishes $k$ possible destinations individually takes at least $\lceil\logtwo k\rceil$ symbols in the worst case. Checking transitions separately suggests a logarithmic cost per destination. We show that the cost per transition can be bounded by an absolute constant, even when the competing machine is unrestricted apart from the state bound.
+
+\subsection{Model and results}
+A \emph{machine} is a tuple $M=(Q,q_0,\delta,\lambda)$ with $Q$ finite and nonempty, $q_0\in Q$, and total maps
+\[
+ \delta:Q\times\bits\to Q,\qquad
+ \lambda:Q\times\bits\to\bits.
+\]
+A \emph{cell} is a pair $(q,b)$ in their common domain. On the word $b_0\cdots b_{L-1}$, the path and response satisfy
+\[
+ q_{i+1}=\delta(q_i,b_i),\qquad a_i=\lambda(q_i,b_i)
+ \quad(0\le i<L).
+\]
+There is no test at $q_L$. The last destination is nevertheless part of the table. The input is preset and contains no reset. A rooted isomorphism is a bijection preserving the start, both input-labelled transitions, and their outputs.
+
+A word \emph{checks} a $k$-state machine $M$ if every machine with at most $k$ states giving the same response to that word is rooted-isomorphic to $M$. Put
+\[
+ U(k)=\min\{\len{w}: w\text{ checks some }k\text{-state machine}\}.
+\]
+No reachability, minimality, reversibility, or coverage constraint is imposed on a competitor. A checked machine must be reachable and behaviorally minimal, since deleting inaccessible states or taking the quotient by equal future behavior would otherwise give a smaller competitor. Conversely, for a reachable minimal specification the usual requirement that a passing competitor agree on all future experiments from the start also forces rooted isomorphism under the same state bound. Indeed, access words for distinct specification states must reach distinct competitor states. These exhaust the bound, and extending each access word by one letter proves preservation of the table. The minimum over specifications is essential here.
+
+\begin{theorem}\label{thm:main}
+For binary input and output, $U(k)=\Theta(k)$. More precisely, as $k\to\infty$,
+\begin{equation}\label{eq:bounds}
+ 4k-(4+o(1))\frac{k}{\log_4 k}
+ \ \le\ U(k)\ \le\ \UpperBound.
+\end{equation}
+In the upper construction every input-$1$ cell is used either once or twice. All but $o(k)$ of them are used twice with different following inputs. One word of this length checks $2^{\Omega(k)}$ pairwise nonisomorphic machines, each with its own response. Separately, for each sufficiently large $k$, a common word of length $54k+O(k^{31/32}\log k)$ checks at least $2^k$ pairwise nonisomorphic machines, with their respective responses.
+\end{theorem}
+
+The upper bound is constructive. The initial state is the only externally specified state. Even the cycle closures used in the proof must be certified by the open record. The construction does not entail a claim about records whose inputs are constrained by the dynamics of a tape.
+
+\begin{theorem}\label{thm:topology}
+Let $U_w(k)$ be the same minimum restricted to specifications whose states admit a linear ordering in which every transition joins positions at distance at most $w$. The competitors are unchanged. For each fixed $w\ge2$,
+\[
+ U_w(k)=\Theta_w(k\log k).
+\]
+Moreover, for each fixed $C$, a machine checked in at most $Ck$ steps requires deletion of $\Omega_C(k)$ vertices to leave only components of size at most $\lfloor\log k/(8\log\log k)\rfloor$ in its undirected transition graph.
+\end{theorem}
+
+Thus the order of the minimum changes under a geometric restriction even though the test alphabet and the fault model stay the same. The counter in our upper bound supplies a naming convention. The second transition map supplies the nonlocal connections.
+
+\subsection{The reconstruction problem}
+Write $\cyc_\chi(f)$ for the multiset of directed cyclic color words of a permutation $f$ on a finite set $X$ with coloring $\chi$. Keep multiplicities and lengths. Each word has an arbitrary cyclic origin but a specified direction. Write products of maps from right to left. Suppose the point names, their colors, and a long cycle $\alpha$ are known. Given
+\begin{equation}\label{eq:problem}
+ \cyc_\chi(f),\qquad \cyc_\chi(\alpha f),
+\end{equation}
+when is $f$ determined, with its names fixed?
+
+Knowing every position within a color word need not locate it in the named set. For example, conjugating $f$ by any color-preserving permutation leaves the first multiset unchanged. The two multisets in~\eqref{eq:problem} come with no alignment between them. Our construction uses a bounded number of colors to obtain uniqueness on arbitrarily large sets. The main steps are as follows.
+
+\begin{enumerate}
+\item Each of the cycles of $\alpha,f,\alpha f$ determines a scalar at each of its positions by a linear recurrence around the whole cycle. A sum of squares that appears to require the missing alignment can be evaluated from the three readings separately. Its vanishing forces the alignment (Section~\ref{sec:certificate}).
+\item Two maps on a square grid realize the certificate. Joining cycles by local switches leaves only finitely many possible correction terms. These terms serve as colors. Growth in opposite eigendirections gives short windows that distinguish positions within each collection of words (Section~\ref{sec:grid}).
+\item In a binary machine, one column is a counter. The other is tested in groups. For each group we obtain the two readings by testing a jump and then testing the same jump followed by a counter advance. A short overlap between consecutive observations verifies every required closing edge. Special transitions connect these observations without a reset (Sections~\ref{sec:compile} and~\ref{sec:cost}).
+\item To reduce the cost, we use the response on input 1 to record the carry of a modular addition. This gives one of the readings without intervening counter steps. Here sparse boundaries carry absolute addresses, so this variant goes beyond the constant alphabet of the first construction. These marks certify coverage and a modified sum of squares reconciles the readings (Section~\ref{sec:carry}).
+\item The lower bounds use two different symmetries of an observed path. We exchange segments ending at transitions used once, taking care of exchanges that merely rename states. We then show how to exchange transition targets between similar blocks with few entrances (Sections~\ref{sec:single} and~\ref{sec:blocks}).
+\end{enumerate}
+
+\input{related}

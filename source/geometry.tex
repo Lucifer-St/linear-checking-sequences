@@ -1,0 +1,50 @@
+\section{Restrictions on the transition graph}\label{sec:blocks}
+
+A cell is a directed edge with a specified input, even if the two edges of one state have the same target. For connected components and distances in a linear ordering we ignore the directions. All logarithms without a base are natural.
+
+\subsection{A block exchange}
+Fix a checking path and a set $A$ of $h$ states containing neither its initial nor its final state. A visit to $A$ begins with an entrance from outside and ends with the departure to the outside. Write $v(A)$ for the number of visits. We claim that in any disjoint collection of small blocks, nearly all states must be in blocks with $v(A)\ge |A|$.
+
+Number the states of $A$ locally. Give each of its $2h$ cells one bit $x_e$. For every visit impose over $\Ftwo$ the equation
+\begin{equation}\label{eq:visit}
+ \sum_{e\text{ used during the visit}}x_e=0 ,
+\end{equation}
+counting steps with multiplicity, including the final departure but omitting the incoming step. A vector is a \emph{gradient} if, for labels $z_u\in\Ftwo$ attached to the $h$ states, its entry on a cell from $u$ to $v$ is $z_u+z_v$ for an internal target and $z_u$ for an external one. If $v(A)<h$, the solution space of~\eqref{eq:visit} has dimension greater than $h$, so choose a solution that is not a gradient.
+
+Record, for each local cell, the output, the target (local number or one outside symbol), and the chosen bit. Call this the signature. The actual outside targets need not be included.
+
+\begin{lemma}\label{lem:block}
+Two disjoint blocks with fewer visits than states and with the same signature must have an edge between them.
+\end{lemma}
+
+\begin{proof}
+Suppose there is no edge between the two blocks. In each pair of corresponding cells whose bit is 1, exchange the actual targets. Leave the outputs unchanged. Along an original visit the new path has the same local numbers and outputs, with its choice of block toggled by the bits encountered. Equation~\eqref{eq:visit} gives the original external destination on exit. The path is unchanged outside these visits.
+
+A rooted isomorphism would carry each original path position to the new one. Every cell is used on the original path. Consequently for each local number the isomorphism must either fix or interchange its two copies. Write $z_u$ for this choice. At internal steps we obtain $x_e=z_u+z_v$. At an exit we have $x_e=z_u$ by the parity equation, even if the two outside targets happen to coincide. All entries would thus form a gradient.
+\end{proof}
+
+Let $\mathcal P$ be any family of disjoint blocks of size at most $H$, and write $V$ for their total number of states. Omit the at most two blocks containing endpoints. There are at most $[4(h+1)]^{2h}$ signatures for size $h$. Blocks of a given signature chosen as above must be pairwise adjacent, so their number $b$ satisfies $\binom b2\le2hb$. It follows that
+\begin{align}
+ \sum_{A\in\mathcal P}v(A)&\ge V-E_H,\label{eq:small}\\
+ E_H&=2H+\sum_{h=1}^H h(4h+1)[4(h+1)]^{2h},\notag
+\end{align}
+where for endpoint blocks we may simply count entrances. The estimate charges the loss of their entire size to $E_H$.
+
+\subsection{Small components after deletion}
+Suppose that deleting $Z$ leaves undirected components of size at most $H$. Write $B_j$ for the set reached from $Z$ by \emph{directed} paths of length at most $j$. Then $|B_j|\le(2^{j+1}-1)|Z|$. Each weak component outside $B_j$ has size at most $H$, and every entrance is a transition out of $B_j$. A transition out of $B_j$ goes from directed distance $j$ to distance $j+1$, so the steps counted for different layers are disjoint. Applying~\eqref{eq:small} at each layer gives, for every integer $q\ge1$,
+\begin{equation}\label{eq:layers}
+ L\ge \sum_{j=0}^{q-1}(k-|B_j|-E_H)_+
+ \ge q(k-E_H)-(2^{q+1}-2-q)|Z|.
+\end{equation}
+At $H=\lfloor\log k/(8\log\log k)\rfloor$, $E_H=k^{1/4+o(1)}$. Take $q>C$ fixed to obtain the deletion claim in Theorem~\ref{thm:topology}. In particular, whenever deletion of $O(k/H^\gamma)$ states suffices for this $H$ and some fixed $\gamma>0$, choosing $q=\lfloor\gamma\logtwo H\rfloor$ gives
+\[
+ L\ge(\gamma-o(1))k\logtwo\log k .
+\]
+For example, $\gamma=1/2$ works for planar graphs by recursively applying the planar separator theorem~\cite{lipton}. Indeed, charge each separator equally to the vertices of its subproblem. Along a single chain of subproblems, each charge is $O(1/\sqrt{s})$ at size $s>H$. The sizes decrease geometrically, so their charges sum to $O(1/\sqrt H)$ per vertex.
+
+\subsection{Bounded span}
+Now suppose every edge spans at most $w$ positions in one ordering. Partition the line into intervals of length $H$ by choosing the origin uniformly modulo $H$, truncating at the ends. The local target of a cell can be specified by a signed offset or the outside symbol. Replace $4(h+1)$ in~\eqref{eq:small} by $4(2w+2)$. Taking $H=\lfloor\log k/(4\log(8w+8))\rfloor$ gives $E_H=o(k)$ for fixed $w$. Every step crosses an interval boundary with probability at most $w/H$. Taking expectations in~\eqref{eq:small} therefore gives $Lw/H\ge k-o(k)$.
+
+For a matching upper bound use a $k$-cycle on input 0 with a binary cyclic output string whose length-$p$ windows are all different, where $p=\lceil 6\logtwo k\rceil$. For sufficiently large $k$, $p<k$. A uniformly random string works with positive probability. For two distinct starts the $p$ equalities form a loopless multigraph of maximum degree two on bit positions. On each path or cycle, including a double edge, at least half the equalities are independent. Thus the collision probability is at most $2^{-p/2}$ for each pair. A union bound suffices.
+
+Take the 1-transitions to be self-loops. After $0^{k+p}$ verifies the entire counter, test each self-loop by $1\,0^p$, which uniquely determines its target. Starting at the current state, visit all positions in its orbit under addition of $p$ modulo $k$. One extra zero moves to the next residue class modulo $\gcd(p,k)$. This costs $O(k\log k)$ in all. The order $0,k-1,1,k-2,2,\ldots$ (alternately taking the least and greatest unused numbers) has span at most two. This finishes the proof of Theorem~\ref{thm:topology}.

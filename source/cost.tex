@@ -1,0 +1,45 @@
+\section{A common word for exponentially many machines}\label{sec:cost}
+
+We first complete the construction of Section~\ref{sec:compile}. It gives a linear bound with freely assignable outputs on the 1-column. Section~\ref{sec:carry} reduces the leading constant by using those outputs.
+
+\subsection{Few runs}
+Let $q$ be the largest power of 3 at most $k^{1/4}$. Take $m$ to be the largest positive odd multiple of $q$ such that $13m^2\le k-\lceil k^{31/32}\rceil$. For large $k$ this gives $m=\Theta(\sqrt k)$ and
+\[
+ k^{31/32}\le k-13n=O(k^{31/32}),\qquad n=m^2,
+\]
+since the spacing of possible side lengths is $2q$.
+
+Each of $R_0,F,R_0^{-1}F$ from Section~\ref{sec:grid} has $O(k^{15/16})$ cycles. To see this, write $M$ for its matrix. Its eigenvalues are $\lambda,\lambda^{-1}$ with $\lambda=2$ or $-4$. The power of 3 in the numerator of
+\[
+ \det(M^\ell-I)=(\lambda^\ell-1)(\lambda^{-\ell}-1)
+\]
+is at most $9\ell^2$. Indeed both choices are $-1$ modulo 3, and $\lambda^2-1$ contains just one factor of 3. For $z\equiv1\bmod3$, cubing raises the valuation of $z-1$ by one, while raising to a positive exponent prime to 3 leaves it unchanged, by the geometric sum formula. All denominators are powers of 2.
+
+Reduce a fixed point of $M^\ell$ modulo $q$ and multiply the kernel equation by the adjugate. Each coordinate is annihilated by the determinant and has at most $9\ell^2$ possibilities modulo $q$. Thus the number of points in cycles of length at most $k^{1/16}$ is at most
+\[
+ \sum_{\ell\le k^{1/16}}(m/q)^2(9\ell^2)^2=O(k^{13/16}).
+\]
+Longer cycles number $O(k^{15/16})$. Each swap in Lemma~\ref{lem:splice} changes the cycle count of $R^{-1}F$ by one. Thus the number of runs for $d=13$ layers and the number of names at which $R$ changed are both $O(k^{15/16})$.
+
+\subsection{Coding and verification}
+Fix all runs as above. Mark as special their final block names, the names where $R$ changed, and one designated name for padding. This gives $M_*=O(k^{15/16})$ special names. Use the following codes.
+\begin{itemize}
+\item Begin with $1110$, eight data bits avoiding $111$, and a zero. There are 149 possible data strings, by the recurrence counting strings starting in $0,10,110$. Use 100 values for the ordinary colors in~\eqref{eq:palette} and one reserved value for special names.
+\item After the reserved value append thirteen bits for the full color index and one padding flag, following each bit by a zero. Thus a special code has length 41 and every other code has length 13.
+\item An ordinary spacer is empty. A special spacer starts with 39 zeros. At the designated name only, extend this by an insertion of length $P=k-13n-67M_*$. This is nonnegative for large $k$. The flag identifies this spacer, so the code determines its length.
+\end{itemize}
+For $t=\lceil\logtwo k\rceil$ take a segment of $\lfloor P/3\rfloor$ bits of a binary de Bruijn cycle of order $t$~\cite{debruijn}. Such a cycle is obtained by an Euler circuit with the $t$-bit words as edges from prefix to suffix of length $t-1$. Equal indegrees and outdegrees and strong connectivity follow by appending bits. Encode a bit $x$ by $1x0$ and fill the at most two remaining positions with zeros. The marker $111$ occurs exactly at code starts.
+
+All counter windows of length $W=5(80(r+2)+3t+8)$ are distinct. Compare two such windows and cut at the entrance and exit of the insertion on either copy. There are at most five pieces since $W<k$. One piece has length at least $W/5$. Outside the insertion it contains $r$ consecutive complete codes, since a code with its ordinary or special spacer costs at most 80 positions there. If both copies are outside, the markers align these codes. Their colors identify a name by Theorem~\ref{thm:grid} applied to $\alpha$. If just one copy is outside, the markers disagree. Inside both copies, discard up to two terminal padding bits. A phase disagreement modulo three compares a fixed one with a fixed zero. In the same phase at least $t$ data bits align and determine the index within the insertion. Equality anywhere at aligned physical positions determines both starting positions by invertibility.
+
+\subsection{Joining and counting}
+Choose the root $W$ counter positions before the first representative. After the prefix $0^{k+W}$ the first run starts there at the representative. After a run ending at $s_i$ in layer $j$, advance by zeros to offset $13+2j+e$ there, with $e=0$ for basic and $e=1$ for extended. This is within the 39 zeros of a special spacer. These connector cells are distinct, since different cycles of one test in one layer have different final names. At each connector prescribe $1\,0^W$, setting the 1-target to be $W$ steps before the next desired position. After the last run route in this way through the remaining nonmain 1-cells in any order, testing each by $1\,0^W$ with the same targeting rule. Choose the final desired position arbitrarily.
+
+Lemma~\ref{lem:both} first determines all main cells without assuming successful routing. Now replay from the root. Each connector or remaining 1-cell has its source already established and the $W$ zeros that follow determine its target. No closing condition on the record is needed.
+
+The first laps cost $j+14$ and $j+27$ per name in layer $j$, plus $O(M_*+P)$ per layer, since intermediate and terminal names each run through permutations. Extra steps number $O(rk^{15/16})$ and have bounded cost outside the insertion. Only one extended cycle per layer crosses the insertion, at most $r$ additional times. Connectors and remaining cells cost $O((M_*+P)(W+1))$. Hence the length is
+\[
+ k+n\sum_{j=0}^{12}(2j+41)+O(k^{31/32}\log k)
+ =54k+O(k^{31/32}\log k).
+\]
+Every 1-output can be chosen independently without changing the word. The rooted counter admits only the identity as a rooted automorphism, so all $2^k$ choices give distinct isomorphism classes.

@@ -1,0 +1,88 @@
+\section{A certificate from three cycle readings}\label{sec:certificate}
+
+Throughout this section $X$ is a finite set of names. Write $R=\alpha^{-1}$, $F=\beta$ and $S=\alpha\beta$, where $\beta$ denotes the reference permutation we wish to recover. Give $x$ a color
+\[
+ \chi(x)=(U_x,V_x,D_x,T_x)\in\mathbb R^4.
+\]
+The number of different tuples will be bounded independently of $|X|$. The entries themselves can grow with $|X|$.
+
+\subsection{Coordinates from individual words}
+Attach three numbers $(a_x,b_x,c_x)$ to each point, which we call black, and three numbers $(A_x,B_x,C_x)$ to its copy, which we call white. A permutation represents a perfect matching between black and white points. We use the identity $I$ and the two permutations $R,F$. Consider the constraints in Table~\ref{tab:match}.
+
+\begin{table}[ht]
+\centering
+\caption{Two scalar equations per matching edge. Lower-case coordinates belong to the black endpoint $x$. Each white coordinate appears in exactly two rows.}\label{tab:match}
+\begin{tabular}{ccc}
+\toprule
+White endpoint & First constraint & Second constraint\\
+\midrule
+$Ix$ & $A_x=a_x$ & $B_x=-b_x$\\
+$Rx$ & $2A_{Rx}=a_x+U_x$ & $C_{Rx}=-2c_x+V_x$\\
+$Fx$ & $B_{Fx}=-2b_x+D_x$ & $2C_{Fx}=c_x+T_x$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an arbitrary candidate $f$ put $F=f$ in the table. No relation between $a_x,b_x,c_x$ at the same point is assumed. Eliminating the white coordinates yields
+\begin{align}
+ a_{\alpha x}&=2a_x-U_{\alpha x},\label{eq:a}\\
+ b_{fx}&=2b_x-D_x,\label{eq:b}\\
+ 4c_{\alpha f x}&=-c_x+2V_{\alpha f x}-T_x.\label{eq:c}
+\end{align}
+For example, $Fx=R(\alpha f x)$, giving two expressions for the same $C$ coordinate. Conversely these recurrences give all six constraints by setting $A_x=a_x$, $B_x=-b_x$ and $C_{Rx}=-2c_x+V_x$.
+
+Each recurrence has a unique real solution on every directed cycle. After $\ell$ steps the multiplier is $2^\ell$ or $(-1/4)^\ell$, neither of which is one. Solving for the fixed point and propagating along the word works at every choice of cyclic origin. Thus the named word of $\alpha$ determines $a$, the first reading in~\eqref{eq:problem} determines the multiset of $(\chi,b)$, and the second determines the multiset of $(\chi,c)$. This argument applies even when a color appears many times or entire words repeat.
+
+\subsection{Cancellation and recovery}
+Define the nonnegative quantity
+\[
+ E(f)=\sum_{x\in X}\big((a_x+b_x+c_x)^2+(A_x+B_x+C_x)^2\big).
+\]
+The coordinates in this expression are those calculated for $f$. The next identity allows an observer to evaluate it without knowing how the three lists are aligned.
+
+\begin{lemma}\label{lem:energy}
+For fixed $\alpha$ and $\chi$, the value of $E(f)$ depends only on~\eqref{eq:problem}.
+\end{lemma}
+
+\begin{proof}
+Suppress the subscript $x$ on black coordinates and colors. Pair the cross terms by using a different matching for each pair of coordinates. Table~\ref{tab:match} gives
+\begin{align*}
+ 2ab+2A_xB_x &=0,\\
+ 2ac+2A_{Rx}C_{Rx} &=(a+U)V-2Uc,\\
+ 2bc+2B_{fx}C_{fx} &=D(c+T)-2bT .
+\end{align*}
+Each matching exhausts the white points once. For the white squares use $A_x=a$, $B_x=-b$, and $C_{Rx}=-2c+V$. Hence
+\begin{equation}\label{eq:energy}
+\begin{aligned}
+ E(f)={}&\sum_x\big[2a^2+(a+U)V\big]\\
+       &+\sum_x\big[2b^2-2bT+DT\big]\\
+       &+\sum_x\big[c^2+(-2c+V)^2+(D-2U)c\big].
+\end{aligned}
+\end{equation}
+Each sum on the right uses only one of the three available lists.
+\end{proof}
+
+\begin{theorem}[Named reconstruction]\label{thm:named}
+Suppose the reference $\beta$ has $E(\beta)=0$ and the pairs $(a_x,b_x)$ in its solution are distinct. If
+\[
+ \cyc_\chi(f)=\cyc_\chi(\beta),\qquad
+ \cyc_\chi(\alpha f)=\cyc_\chi(\alpha\beta)
+\]
+for a permutation $f$ of the named set, then $f=\beta$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:energy} gives $E(f)=0$. Both squares vanish at every point. Thus $c=-a-b$ and $C=-A-B$. At $y=\alpha x$ the identity $Ix=Ry$ gives
+\begin{equation}\label{eq:recover}
+ b_x-a_x=2(a_y+b_y)+V_y .
+\end{equation}
+This is now a recurrence on the \emph{known} cycles of $\alpha$. As $a$ is already named, the difference of two possible $b$ solutions halves at every step, so these solutions coincide. This identifies $b$ and then $c$ at each name with the corresponding reference values. Finally at $z=fx$ the identity $Fx=Iz$ gives
+\begin{equation}\label{eq:destination}
+ b_z=2b_x-D_x,\qquad a_z=b_z-(c_x+T_x)/2 .
+\end{equation}
+These numbers prescribe a unique reference name, namely $\beta x$.
+\end{proof}
+
+The zero condition in this theorem is a certificate for uniqueness given a realization. For arbitrary proposed readings one must also verify existence. An exact decoder solves~\eqref{eq:a}--\eqref{eq:c} independently, computes~\eqref{eq:energy}, and uses~\eqref{eq:recover} and~\eqref{eq:destination} to construct a candidate. It checks distinctness, bijectivity, and the two directed multisets of words at the end. In particular, energy zero alone is not a recognition algorithm for an arbitrary pair of lists.
+
+\input{example}

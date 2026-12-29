@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the author preprint when using these results."
+title: "Linear Checking Sequences for Families of Binary Mealy Machines"
+authors:
+  - given-names: "Xingyun"
+    family-names: "Liu"
+repository-code: "https://github.com/Lucifer-St/linear-checking-sequences"
+preferred-citation:
+  type: generic
+  title: "Linear Checking Sequences for Families of Binary Mealy Machines"
+  authors:
+    - given-names: "Xingyun"
+      family-names: "Liu"
+  year: 2026
+  url: "https://github.com/Lucifer-St/linear-checking-sequences"
+  notes: "Author preprint."
