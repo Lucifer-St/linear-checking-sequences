@@ -2,7 +2,7 @@
 
 **Xingyun Liu** · Author preprint · December 2026
 
-[Read the paper (PDF)](Liu-Linear-Checking-Sequences.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](REPRODUCE.md) · [References](source/references.bib)
+[Read the paper (PDF)](Liu-Linear-Checking-Sequences.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25738488) · [LaTeX](source/main.tex) · [Reproduction guide](REPRODUCE.md) · [References](source/references.bib)
 
 Can one fixed input word, without resets or a final-state observation, identify every transition and output of a machine? Here the experimenter can design the reference machine. Any competing binary Mealy machine with at most the same number of states is allowed.
 
@@ -43,7 +43,7 @@ The paper contains the proofs of the asymptotic bounds. Lean verifies selected p
 
 From `source/`, run `pdflatex main.tex` three times using the included bibliography. If you change the references, run BibTeX on `main` after the first pass. For Python and Lean instructions see [REPRODUCE.md](REPRODUCE.md).
 
-> Xingyun Liu. *Linear Checking Sequences for Families of Binary Mealy Machines*. Author preprint, 2026.
+> Xingyun Liu. *Linear Checking Sequences for Families of Binary Mealy Machines*. Author preprint, version 1. Zenodo, 2026. [doi:10.5281/zenodo.25738488](https://doi.org/10.5281/zenodo.25738488).
 
 ## Rights
 

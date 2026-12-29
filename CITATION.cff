@@ -12,5 +12,6 @@ preferred-citation:
     - given-names: "Xingyun"
       family-names: "Liu"
   year: 2026
-  url: "https://github.com/Lucifer-St/linear-checking-sequences"
+  doi: "10.5281/zenodo.25738488"
+  url: "https://doi.org/10.5281/zenodo.25738488"
   notes: "Author preprint."
