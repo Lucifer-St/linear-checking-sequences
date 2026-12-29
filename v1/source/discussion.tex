@@ -1,0 +1,22 @@
+\section{The gap at two visits}\label{sec:questions}
+
+Does $U(k)/k$ tend to four? Corollary~\ref{cor:near} leaves little room for errors in a putative construction. In the carry construction the two possible following inputs occur after almost every 1-cell. The repeated advances of the counter account for the remaining difference in the leading coefficient. Removing them would require another way of associating observations with states.
+
+Even exact coverage of the four pairs at every state, counting the wraparound pair in the reference, does not imply uniqueness. Here are two four-state tables with start 0. Each entry in the array is a list in state order $0,1,2,3$.
+\[
+\begin{array}{c|cccc}
+ &\delta_0&\delta_1&\lambda_0&\lambda_1\\ \hline
+ M&1302&3201&0101&0101\\
+ M'&1230&1203&0110&0101
+\end{array}
+\]
+On $0000011110110101$ both emit $0110010011110010$. The state paths, including their endpoints, are respectively
+\[
+ 01320120313120320\qquad\text{and}\qquad 01230120123330120 .
+\]
+Reading off consecutive transitions cyclically gives all four pairs at each state in each machine. In either machine the response to any prescribed two input bits distinguishes the four states. Yet $111$ from the root gives $011$ in $M$ and $010$ in $M'$. The example separates local state recognition in the reference from recognition of the table by the experiment.
+
+Two further questions concern the generality of the construction. How many permutations can be recovered by the same bounded coloring and the same named cycle? For planar transition graphs the bounds here leave a gap between orders $k\log\log k$ and $k\log k$. Can one attain the smaller order?
+
+\section*{Disclosure on AI Use}
+OpenAI Codex (GPT-6) was used extensively in the research and writing. It developed constructions and proofs, searched for counterexamples, performed bibliographic searches, drafted and revised the manuscript, generated the diagram in \LaTeX, and wrote the experimental and Lean verification code. Separate AI reviews examined the arguments. The finite examples are constructed data. The proofs in the paper are self-contained apart from cited standard results. The formal checks cover selected theorems and do not certify the entire paper. The authors assume responsibility for all content.

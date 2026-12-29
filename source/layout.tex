@@ -1,0 +1,23 @@
+\begin{figure}[!b]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(316,99)
+\linethickness{1pt}
+\put(5,49){\framebox(90,19){$P_i$}}
+\put(95,49){\framebox(31,19){$110$}}
+\put(126,49){\framebox(93,19){$0\ \cdots\ 0$}}
+\put(219,49){\framebox(90,19){$P_{\alpha i}$}}
+\put(5,71){\line(0,1){6}}
+\put(95,71){\line(0,1){6}}
+\put(309,71){\line(0,1){6}}
+\put(5,85){\makebox(0,0)[l]{$s_i-p$}}
+\put(95,85){\makebox(0,0){$s_i$}}
+\put(309,85){\makebox(0,0)[r]{$s_{\alpha i}$}}
+\put(95,44){\line(0,-1){5}}
+\put(309,44){\line(0,-1){5}}
+\put(95,40){\line(1,0){214}}
+\put(202,30){\makebox(0,0){\small $d_i$ positions}}
+\put(4,9){\makebox(307,0){\small $\,\underbrace{1110}_{\text{code start}}\ \cdots\ \underbrace{0\,|\,110}_{\text{boundary}}\ 0\cdots0\ \underbrace{1110}_{\text{code start}}\ \cdots\ 0\,|$}}
+\end{picture}
+\caption{A code names a color and a length type for the block that follows it. The vertical bars in the bottom line mark block starts. A jump late in the block may miss the next code start but can still see the boundary.}\label{fig:counter}
+\end{figure}

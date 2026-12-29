@@ -1,0 +1,17 @@
+\section{Recovering a permutation from colored cycles}\label{sec:cycles}
+We next prepare a way to check many jumps together. Let $\alpha$ be a known cyclic order on a set $X$ with colors $\chi(x)$ at the labelled points. For a permutation $g$, let $\Read(g)$ be the multiset of directed color words of its cycles, read up to rotation, retaining lengths and multiplicities. We compose maps from right to left. For an unknown permutation $f$ we are given
+\begin{equation}\label{eq:read}
+                   \Read(f),\qquad \Read(\alpha f).
+\end{equation}
+Positions with the same color are not matched between the lists. The first list alone cannot distinguish permutations related by color-preserving conjugation. We give a self-contained proof of the following special case of reconstruction from \cite{vone}.
+
+\begin{lemma}[Colored cycles]\label{lem:grid}
+For every odd $m\ge3$ and $n=m^2$ there are a set $X$ of size $n$, an $n$-cycle $\alpha$, a permutation $\beta$ and a coloring with at most $4100$ colors such that
+\begin{enumerate}
+\item the only permutation $f$ with $\Read(f)=\Read(\beta)$ and $\Read(\alpha f)=\Read(\alpha\beta)$ is $\beta$,
+\item for each of $\alpha,\beta,\alpha\beta$ separately, the $n$ forward color windows of length $r=1+\lceil\log m\rceil$ at the $n$ points are distinct.
+\end{enumerate}
+A window can wrap around a cycle more than once.
+\end{lemma}
+\input{energy}
+\input{palette}

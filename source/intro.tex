@@ -1,64 +1,65 @@
 \section{Introduction}\label{sec:intro}
+Suppose we want to certify a finite machine from a single input word and its response. We are free to design both the machine and the word, but the record must exclude every different implementation within the state bound, up to renaming states. How much does the geometry of the machine constrain this design?
 
-How short can an experiment be if one may design both the machine and the experiment? Consider a device with two input symbols, two output symbols, and a designated start state. An observer supplies one word, records one response, and has no access to the states. The observer knows an upper bound on the number of states. We ask when the record determines the entire transition and output table, up to renaming the states.
+Consider a machine whose transitions join only neighbors on a path or stay in place. To detect a possible exchange of transitions between two distant intervals, the test may have to enter those intervals many times. Long transitions can save work by carrying information about many local edges. How many departures from a path does it take to change the order of the shortest possible test?
 
-There are two conflicting estimates for the length. A machine with $k$ states has $2k$ transitions, each of which must be exercised. On the other hand, a binary response that distinguishes $k$ possible destinations individually takes at least $\lceil\logtwo k\rceil$ symbols in the worst case. Checking transitions separately suggests a logarithmic cost per destination. We show that the cost per transition can be bounded by an absolute constant, even when the competing machine is unrestricted apart from the state bound.
+We measure such departures in three ways. The first counts vertices of degree at least three. For example, adding a chord to a cycle creates at most two such vertices. The second counts the states one must delete to obtain a graph of small bandwidth. The third counts the individual transitions exceeding a span bound in a linear order. These measures can differ considerably on a given graph. For each measure, a budget of $t$ on a $k$-state machine gives the same order of minimum checking length, $\Theta(k\min\{\log k,k/(t+1)\})$.
 
-\subsection{Model and results}
-A \emph{machine} is a tuple $M=(Q,q_0,\delta,\lambda)$ with $Q$ finite and nonempty, $q_0\in Q$, and total maps
+\subsection{Model}
+A binary Mealy machine $M=(Q,q_0,\delta,\lambda)$ has a nonempty finite state set $Q$, a specified initial state $q_0$, and two total functions
 \[
- \delta:Q\times\bits\to Q,\qquad
- \lambda:Q\times\bits\to\bits.
+  \delta:Q\times\bits\to Q,\qquad \lambda:Q\times\bits\to\bits .
 \]
-A \emph{cell} is a pair $(q,b)$ in their common domain. On the word $b_0\cdots b_{L-1}$, the path and response satisfy
+A \emph{cell} is a pair $(q,b)$ in their common domain. An input word $u=b_0\cdots b_{L-1}$ induces a path and a response by
 \[
- q_{i+1}=\delta(q_i,b_i),\qquad a_i=\lambda(q_i,b_i)
- \quad(0\le i<L).
+   q_{i+1}=\delta(q_i,b_i),\qquad a_i=\lambda(q_i,b_i)
+   \quad(0\le i<L).
 \]
-There is no test at $q_L$. The last destination is nevertheless part of the table. The input is preset and contains no reset. A rooted isomorphism is a bijection preserving the start, both input-labelled transitions, and their outputs.
+The record consists of $u$ and $a_0\cdots a_{L-1}$. There is no reset, no state observation, and no test of the final state $q_L$. Isomorphisms preserve the root, both input labels, all transitions, and all outputs.
 
-A word \emph{checks} a $k$-state machine $M$ if every machine with at most $k$ states giving the same response to that word is rooted-isomorphic to $M$. Put
+Write $k=|Q|$. The word \emph{checks} $M$ if every machine on at most $k$ states producing this record is isomorphic to $M$. Thus for a nonempty checking word the record must determine even the target of the last cell used, up to renaming. We call any machine on at most $k$ states a \emph{competitor}. It may have arbitrary transitions, redundant states and inaccessible states. We call a competitor producing the prescribed response a \emph{passing machine}. The order of quantifiers is important. We may choose the specification $M$ as well as the word. Having made that choice, we must rule out \emph{all} incorrect implementations within the state bound. In particular the structural restrictions below apply only to $M$.
+
+Write $G(M)$ for the undirected simple graph obtained by forgetting labels, orientations, loops and multiple edges. A \emph{branch vertex} has degree at least three in $G(M)$. A cell has \emph{span} equal to the distance between the positions of its source and target in a fixed linear ordering of $Q$. The bandwidth of a graph is the minimum, over linear orderings of its vertices, of the maximum edge span. We assign bandwidth zero to an edgeless graph. Let $B(k,t)$ be the minimum length of a checking word over $k$-state machines with at most $t$ branch vertices. For an integer $w\ge1$, take the same minimum over $k$-state machines in each of two other classes.
+\begin{itemize}
+\item $D_w(k,t)$ is the minimum over machines for which deleting some set of at most $t$ vertices from $G(M)$ leaves bandwidth at most $w$.
+\item $S_w(k,t)$ is the minimum over machines admitting an order in which at most $t$ cells have span greater than $w$.
+\end{itemize}
+Deletion affects only the graph condition. The experiment still runs on the entire machine. All logarithms are to base two.
+
+\subsection{Main results}
+\begin{theorem}[Cost of limited branching]\label{thm:main}
+Put $\rho(k,t)=\min\{\log k,k/(t+1)\}$. Uniformly over the integers $0\le t\le 2k$, as $k\to\infty$,
 \[
- U(k)=\min\{\len{w}: w\text{ checks some }k\text{-state machine}\}.
+ B(k,t)=\Theta(k\dd),\qquad
+ D_w(k,t)=\Theta_w(k\dd),\qquad S_w(k,t)=\Theta_w(k\dd)
 \]
-No reachability, minimality, reversibility, or coverage constraint is imposed on a competitor. A checked machine must be reachable and behaviorally minimal, since deleting inaccessible states or taking the quotient by equal future behavior would otherwise give a smaller competitor. Conversely, for a reachable minimal specification the usual requirement that a passing competitor agree on all future experiments from the start also forces rooted isomorphism under the same state bound. Indeed, access words for distinct specification states must reach distinct competitor states. These exhaust the bound, and extending each access word by one letter proves preservation of the table. The minimum over specifications is essential here.
-
-\begin{theorem}\label{thm:main}
-For binary input and output, $U(k)=\Theta(k)$. More precisely, as $k\to\infty$,
-\begin{equation}\label{eq:bounds}
- 4k-(4+o(1))\frac{k}{\log_4 k}
- \ \le\ U(k)\ \le\ \UpperBound.
-\end{equation}
-In the upper construction every input-$1$ cell is used either once or twice. All but $o(k)$ of them are used twice with different following inputs. One word of this length checks $2^{\Omega(k)}$ pairwise nonisomorphic machines, each with its own response. Separately, for each sufficiently large $k$, a common word of length $54k+O(k^{31/32}\log k)$ checks at least $2^k$ pairwise nonisomorphic machines, with their respective responses.
+for each fixed $w\ge1$. For $t\ge 2048 k/\log k$ the upper bounds hold simultaneously for a family of $2^{\Omega(k)}$ different rooted input-labelled transition graphs, with one common output function and one common input word. Each member has its own response.
 \end{theorem}
 
-The upper bound is constructive. The initial state is the only externally specified state. Even the cycle closures used in the proof must be certified by the open record. The construction does not entail a claim about records whose inputs are constrained by the dynamics of a tape.
+In particular, a budget of order $k/\log k$ still costs order $k\log k$. A budget of $k/\sqrt{\log k}$ reduces the cost to order $k\sqrt{\log k}$, and linear length requires a linear budget. These statements concern a minimum. Even a machine with many branch vertices may have no checking word, for instance if it has an inaccessible state.
 
-\begin{theorem}\label{thm:topology}
-Let $U_w(k)$ be the same minimum restricted to specifications whose states admit a linear ordering in which every transition joins positions at distance at most $w$. The competitors are unchanged. For each fixed $w\ge2$,
+A record shorter than a sufficiently small constant times $k\dd$ admits many nonisomorphic realizations. Let $\oname(M,u)$ count the rooted isomorphism classes of machines on \emph{exactly} $k$ states producing the record, with no structural restriction.
+\begin{theorem}[Multiplicity]\label{thm:list}
+For each fixed $w\ge1$ there are constants $a_w,b_w>0$ such that for all sufficiently large $k$ and all $0\le t\le 2k$, any specification satisfying one of the three graph conditions above obeys
 \[
- U_w(k)=\Theta_w(k\log k).
+ |u|\le a_w k\dd\quad\Longrightarrow\quad
+ \log\oname(M,u)\ \ge\ b_w\,\frac{k\log k}{\dd}.
 \]
-Moreover, for each fixed $C$, a machine checked in at most $Ck$ steps requires deletion of $\Omega_C(k)$ vertices to leave only components of size at most $\lfloor\log k/(8\log\log k)\rfloor$ in its undirected transition graph.
+The bound also applies to words that leave some cells unused.
 \end{theorem}
 
-Thus the order of the minimum changes under a geometric restriction even though the test alphabet and the fault model stay the same. The counter in our upper bound supplies a naming convention. The second transition map supplies the nonlocal connections.
+There is a further obstruction even when the number of branch vertices is unrestricted. If $G(M)$ excludes a fixed minor, the checking length is at least $(1/2-o(1))k\log\log k$ (Corollary~\ref{cor:minor}). This applies, for example, to all planar specifications.
 
-\subsection{The reconstruction problem}
-Write $\cyc_\chi(f)$ for the multiset of directed cyclic color words of a permutation $f$ on a finite set $X$ with coloring $\chi$. Keep multiplicities and lengths. Each word has an arbitrary cyclic origin but a specified direction. Write products of maps from right to left. Suppose the point names, their colors, and a long cycle $\alpha$ are known. Given
-\begin{equation}\label{eq:problem}
- \cyc_\chi(f),\qquad \cyc_\chi(\alpha f),
-\end{equation}
-when is $f$ determined, with its names fixed?
+\subsection{Earlier results}
+Checking sequences originate in testing sequential circuits~\cite{hennie,lee}. A checked machine must be reachable and behaviorally minimal, since deleting unreachable states or identifying states with the same future behavior would give a smaller competitor. For a reachable, behaviorally minimal specification, suppose that a passing competitor agrees with it on every input word from their respective initial states. The state bound then forces rooted isomorphism. Indeed, access words to distinct states must reach distinct states of the competitor. These states exhaust the bound. Extending each access word by one letter recovers the table. The same question of uniqueness arises in machine inference. Petrenko et al.~\cite{petrenko} study inference from a single trace, including the case of a given trace and the construction of a checking sequence for a given machine. Here we design the specification and the entire input in advance.
 
-Knowing every position within a color word need not locate it in the named set. For example, conjugating $f$ by any color-preserving permutation leaves the first multiset unchanged. The two multisets in~\eqref{eq:problem} come with no alignment between them. Our construction uses a bounded number of colors to obtain uniqueness on arbitrarily large sets. The main steps are as follows.
+The minimum over specifications has historical precedents. A 1973 report~\cite[Sec.~IX.C.2, pp.~117 and 122]{mac} credits Kenneth Brown with a $3k$ lower bound and examples attaining it for two inputs. The report specifies no bound on branching and leaves the output alphabet and exact fault assumptions unclear. We make no priority claim relative to Brown's theses.\footnote{Our references~\cite{brown72,brown73} are MIT catalogue records. We could not consult the theses themselves. The undergraduate title in the catalogue differs from the one in the report.} Kudryavtsev, Grunskii, and Kozlovskii~\cite[Theorem~3.16, p.~158]{kgk} give a tight bound specializing to $3k$ for two inputs under a diagnosability assumption. By their definition on p.~139, every single input-output pair must identify its source. Fixing one input therefore requires at least $k$ different outputs for a total machine. This condition cannot hold with binary outputs for $k>2$.
 
-\begin{enumerate}
-\item Each of the cycles of $\alpha,f,\alpha f$ determines a scalar at each of its positions by a linear recurrence around the whole cycle. A sum of squares that appears to require the missing alignment can be evaluated from the three readings separately. Its vanishing forces the alignment (Section~\ref{sec:certificate}).
-\item Two maps on a square grid realize the certificate. Joining cycles by local switches leaves only finitely many possible correction terms. These terms serve as colors. Growth in opposite eigendirections gives short windows that distinguish positions within each collection of words (Section~\ref{sec:grid}).
-\item In a binary machine, one column is a counter. The other is tested in groups. For each group we obtain the two readings by testing a jump and then testing the same jump followed by a counter advance. A short overlap between consecutive observations verifies every required closing edge. Special transitions connect these observations without a reset (Sections~\ref{sec:compile} and~\ref{sec:cost}).
-\item To reduce the cost, we use the response on input 1 to record the carry of a modular addition. This gives one of the readings without intervening counter steps. Here sparse boundaries carry absolute addresses, so this variant goes beyond the constant alphabet of the first construction. These marks certify coverage and a modified sum of squares reconciles the readings (Section~\ref{sec:carry}).
-\item The lower bounds use two different symmetries of an observed path. We exchange segments ending at transitions used once, taking care of exchanges that merely rename states. We then show how to exchange transition targets between similar blocks with few entrances (Sections~\ref{sec:single} and~\ref{sec:blocks}).
-\end{enumerate}
+With binary outputs, distinguishing $k$ states by their responses to a common input requires at least $\lceil\log k\rceil$ letters. Paying for a separate such window after every transition would already cost order $k\log k$. Counter cycles are classical~\cite{holborow}, as are constructions that share parts of distinguishing sequences~\cite{hierons}. Bounds for methods that require distinguishing sequences~\cite{jourdan} do not imply a lower bound for arbitrary words. Also, fault models that preserve output observability can make transition coverage with a short continuation sufficient~\cite[Condition~3 and Theorem~5]{fujiwara}. Here the competitor need not preserve such a property.
 
-\input{related}
+Two endpoint results appear in the author's preprint~\cite{vone}. That work gives a linear upper bound with no structural restriction and a lower bound of order $k\log k$ for fixed bandwidth. We reuse its permutation construction and its idea of comparing parts of one specification. Here we determine the dependence on $t$ between these extremes. Theorem~\ref{thm:list} quantifies the ambiguity of a short record, and the new construction reuses a sparse set of transitions across many tests. In particular, the exponential family in Theorem~\ref{thm:main} varies destinations while keeping the output function fixed. The earlier families varied outputs. We do not optimize the unrestricted linear constant here.
+
+\subsection{Proof strategy}
+If two positions of the path visit distinct states in one realization and the same state in another, the two realizations cannot be isomorphic. Section~\ref{sec:switch} uses such coincidences to recover a pairing of pieces of the original machine. Counting the possible pairings proves the lower bounds, first by cutting a linear order into intervals and then, for the minor exclusion result, by separating the graph into small components.
+
+For the upper bounds, Section~\ref{sec:path} treats the path itself. This suffices for $t<2048k/\log k$. For $t\ge2048k/\log k$, we space a small set of special transitions along a cycle. We first check these transitions in groups and then reuse them to check the intervening states. The permutation lemma in Section~\ref{sec:cycles} lets us identify a whole group even if a competitor enters it at an unknown state. Section~\ref{sec:construction} combines the groups into one test and counts its cost.

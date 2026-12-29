@@ -1,0 +1,117 @@
+\begin{thebibliography}{10}
+
+\bibitem{lifts}
+Yonatan Bilu and Nathan Linial.
+\newblock {Ramanujan} signing of regular graphs.
+\newblock {\em Combin. Probab. Comput.}, 13(6):911--912, 2004.
+
+\bibitem{bitrade}
+Nicholas~J. Cavenagh, Ale{\v s} Dr{\'a}pal, and Carlo H{\"a}m{\"a}l{\"a}inen.
+\newblock {Latin} bitrades derived from groups.
+\newblock {\em Discrete Math.}, 308(24):6189--6202, 2008.
+
+\bibitem{debruijn}
+N.~G. de~Bruijn.
+\newblock A combinatorial problem.
+\newblock {\em Nederl. Akad. Wetensch. Proc.}, 49(7):758--764, 1946.
+
+\bibitem{triangle}
+Ale{\v s} Dr{\'a}pal, Carlo H{\"a}m{\"a}l{\"a}inen, and V{\'i}t{\v e}zslav Kala.
+\newblock {Latin} bitrades, dissections of equilateral triangles, and abelian groups.
+\newblock {\em J. Combin. Des.}, 18(1):1--24, 2010.
+
+\bibitem{fujiwara}
+H.~Fujiwara and K.~Kinoshita.
+\newblock Design of diagnosable sequential machines utilizing extra outputs.
+\newblock {\em IEEE Trans. Comput.}, C-23(2):138--145, 1974.
+
+\bibitem{fujiwara75}
+H.~Fujiwara, Y.~Nagao, T.~Sasao, and K.~Kinoshita.
+\newblock Easily testable sequential machines with extra inputs.
+\newblock {\em IEEE Trans. Comput.}, C-24(8):821--826, 1975.
+
+\bibitem{grunskii}
+I.~S. Grunskii.
+\newblock A checking experiment with a highly interactive diagnozed automaton.
+\newblock {\em Avtomat. i Telemekh.}, pages 138--141, 1972.
+\newblock No.~3 (in Russian).
+
+\bibitem{hennie}
+F.~C. Hennie.
+\newblock Fault detecting experiments for sequential circuits.
+\newblock In {\em Proceedings of the Fifth Annual Symposium on Switching Circuit Theory and Logical Design}, pages 95--110. IEEE, 1964.
+
+\bibitem{hierons}
+Robert~M. Hierons and Hasan Ural.
+\newblock Optimizing the length of checking sequences.
+\newblock {\em IEEE Trans. Comput.}, 55(5):618--629, 2006.
+
+\bibitem{holborow}
+C.~E. Holborow.
+\newblock An improved bound on the length of checking experiments for sequential machines with counter cycles.
+\newblock {\em IEEE Trans. Comput.}, C-21(6):597--598, 1972.
+
+\bibitem{jourdan}
+Guy-Vincent Jourdan, Hasan Ural, H{\"u}sn{\"u} Yenig{\"u}n, and Ji~Chao Zhang.
+\newblock Lower bounds on lengths of checking sequences.
+\newblock {\em Formal Aspects Comput.}, 22(6):667--679, 2010.
+
+\bibitem{lee}
+David Lee and Mihalis Yannakakis.
+\newblock Principles and methods of testing finite state machines---a survey.
+\newblock {\em Proc. IEEE}, 84(8):1090--1123, 1996.
+
+\bibitem{lin}
+Gordon~K. Lin and Premachandran~R. Menon.
+\newblock Totally preset checking experiments for sequential machines.
+\newblock {\em IEEE Trans. Comput.}, C-32(2):101--108, 1983.
+
+\bibitem{lipton}
+Richard~J. Lipton and Robert~Endre Tarjan.
+\newblock A separator theorem for planar graphs.
+\newblock {\em SIAM J. Appl. Math.}, 36(2):177--189, 1979.
+
+\bibitem{lab}
+{Lucifer-St}.
+\newblock {Goldbach Machine Lab}, version 1.0.0.
+\newblock Software and technical report, \url{https://github.com/Lucifer-St/goldbach-machine-lab/tree/v1.0.0}, 2026.
+
+\bibitem{brown73}
+{MIT Libraries}.
+\newblock Catalogue record for {Kenneth Michael Brown}, {Checking sequences for permutation machines}.
+\newblock {M.S.} thesis, {MIT} Department of Electrical Engineering, 1973.
+\newblock \href{https://mit.alma.exlibrisgroup.com/view/sru/01MIT_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id=990005694040106761}{{MMS} 990005694040106761}, {OCLC} 24347715.
+
+\bibitem{brown72}
+{MIT Libraries}.
+\newblock Catalogue record for {Kenneth Michael Brown}, {Minimum length checking sequences for finite state machines}.
+\newblock {B.S.} thesis, {MIT} Department of Electrical Engineering, 1972.
+\newblock \href{https://mit.alma.exlibrisgroup.com/view/sru/01MIT_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id=990005551810106761}{{MMS} 990005551810106761}, {OCLC} 24272066.
+
+\bibitem{coverage}
+A.~Petrenko, G.~von Bochmann, and M.~Yao.
+\newblock On fault coverage of tests for finite state specifications.
+\newblock {\em Comput. Networks ISDN Systems}, 29(1):81--106, 1996.
+
+\bibitem{petrenko}
+Alexandre Petrenko, Florent Avellaneda, Roland Groz, and Catherine Oriat.
+\newblock From passive to active {FSM} inference via checking sequence construction.
+\newblock In Nina Yevtushenko, Ana~Rosa Cavalli, and H{\"u}sn{\"u} Yenig{\"u}n, editors, {\em Testing Software and Systems ({ICTSS} 2017)}, volume 10533 of {\em Lecture Notes in Computer Science}, pages 126--141. Springer, 2017.
+
+\bibitem{mac}
+{Project MAC}.
+\newblock {Progress Report IX, July 1971 to July 1972}.
+\newblock {DTIC} AD0756689, Massachusetts Institute of Technology, February 1973.
+\newblock Section~{IX}, ``Theory of Automata'' (F.~C. Hennie), pp.~109, 117, 122.
+
+\bibitem{tolma}
+L.~A. Tolmachevskaya.
+\newblock Cyclic check experiments with group automata.
+\newblock {\em Cybernet. Systems Anal.}, 41(3):343--353, 2005.
+
+\bibitem{overlap}
+Hasan Ural and Fan Zhang.
+\newblock Reducing the lengths of checking sequences by overlapping.
+\newblock In {\em Testing of Communicating Systems ({TestCom} 2006)}, pages 274--288. Springer, 2006.
+
+\end{thebibliography}

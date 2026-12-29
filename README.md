@@ -1,50 +1,45 @@
-# Linear Checking Sequences for Families of Binary Mealy Machines
+# Checking Binary Mealy Machines with Few Branch Vertices
 
-**Xingyun Liu** · Author preprint · December 2026
+**Xingyun Liu** · Author preprint · Version 2 · December 2026
 
-[Read the paper (PDF)](Liu-Linear-Checking-Sequences.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25738488) · [LaTeX](source/main.tex) · [Reproduction guide](REPRODUCE.md) · [References](source/references.bib)
+[Read the paper](Liu-Checking-Binary-Mealy-Machines-v2.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.25773020) · [LaTeX](source/main.tex) · [Reproduce the checks](REPRODUCE.md) · [Bibliography](source/refs.bib)
 
-Can one fixed input word, without resets or a final-state observation, identify every transition and output of a machine? Here the experimenter can design the reference machine. Any competing binary Mealy machine with at most the same number of states is allowed.
+How much branching makes a short experiment possible? We may design both a binary Mealy machine and a single input word. Its response must identify the entire rooted table up to isomorphism, against **every** implementation with at most as many states. There are no resets, and we do not observe the final state.
 
-## Main result
-
-For the minimum length $U(k)$ over the choice of a rooted $k$-state machine and the word that checks it, the paper proves
+For a specification with $k$ states and at most $t$ vertices of degree at least three in its underlying simple graph, the **minimum** checking length over allowed specifications and tests is
 
 $$
-4k-(4+o(1))\frac{k}{\log_4 k}
-\;\le\; U(k) \;\le\; 11k+O\!\left(\frac{k}{(\log k)^5}\right).
+B(k,t)=\Theta\!\left(k\min\left\{\log_2 k,\frac{k}{t+1}\right\}\right).
 $$
 
-A single word of the upper-bound length works for exponentially many nonisomorphic tables, each with its own response. If the bandwidth of the reference graph is bounded by any fixed integer at least two, the best possible order rises to $k\log k$. The optimal unrestricted leading constant remains open.
+The bounds are uniform for $0\le t\le 2k$ as $k$ grows. The same order holds when deleting at most $t$ vertices leaves bounded bandwidth, or when all but $t$ transitions have bounded span in a common ordering. These restrictions apply only to the specification.
 
-## A small experiment
+| Branch budget | Minimum length up to constant factors |
+| --- | --- |
+| A path, or up to order $k/\log k$ branch vertices | $k\log k$ |
+| Order $k/\sqrt{\log k}$ | $k\sqrt{\log k}$ |
+| Order $k$ | $k$ |
 
-The two readings in the paper are collections of directed cycle words. Each reading loses the correspondence to named positions. On seven points, either reading alone admits eight permutations, but together they identify one.
+## Proofs and tests
 
-~~~sh
-python -B checks/tiny.py
-~~~
+* [Counting realizations](source/switch.tex). Many short records are ambiguous. A pairing of pieces of the original machine can be recovered from coincidences on a new path. [One finite example](tests/pairings.py) checks all 764 partial pairings of eight blocks.
+* [A path](source/path.tex). Two alternating matchings realize a counter with unit edge span. [Exhaustive tests](tests/path_check.py) cover individual examples on two to six states.
+* [Colored cycles](source/cycles.tex) and [sparse transitions](source/construction.tex). A small set of long transitions is used repeatedly. In the large-budget regime one word checks exponentially many different rooted input-labelled transition graphs with a common output function and different responses.
+* [Recovery](source/recover.tex). The [finite decoder](tests/sparse/README.md) works from the state bound, input and response. A [negative control](tests/sparse/no_marker.py) exhibits a failure if the boundary markers are omitted.
 
-The script checks all 5,040 permutations for this example. [The worked example](checks/tiny.md) lists the coordinates and colors. For the eight-position construction, run [checks/eight.py](checks/eight.py).
+The proofs of the asymptotic bounds are in the paper. Lean 4.36.0 covers [the grid](formal/grid/README.md), [pairing recovery](formal/matching/README.md) and [a conditional identification theorem](formal/hub/README.md). The latter assumes layout and schedule properties of the specification. This preprint has not been peer reviewed. Its disclosure describes the use of AI in the research, code, writing and checks.
 
-## Evidence
+## Versions and citation
 
-| Question | Where to look |
-|---|---|
-| Why do unaligned readings suffice? | [Quadratic identity](source/rigidity.tex) and [formal grid theorem](formal/grid/README.md) |
-| How are open observations converted into a table? | [Conditional Lean theorem](formal/walk/README.md) |
-| What does modular addition contribute? | [Carry construction](source/carry.tex) and [formal identity](formal/carry/README.md) |
-| Which finite code is checked in Lean? | [Eight-bit code](formal/code/README.md) |
-| What can go wrong at two visits? | [Four-state counterexample and further experiments](checks/forest.md) |
+| Version | Main contribution |
+| --- | --- |
+| [v2](https://doi.org/10.5281/zenodo.25773020) | Matching bounds throughout the structural budget range, a multiplicity theorem for short records, an excluded-minor bound for low ambiguity, and a family varying destinations with fixed outputs |
+| [v1](https://doi.org/10.5281/zenodo.25738488) | Unrestricted linear bounds including the constants, the colored-cycle argument, and earlier results for bounded bandwidth and planar graphs |
 
-The paper contains the proofs of the asymptotic bounds. Lean verifies selected parts. There is no end-to-end formal verification of those bounds. The preprint has not been peer reviewed. Its disclosure describes extensive use of OpenAI Codex in the research, writing and checks.
+Version 1 appeared under the title [Linear Checking Sequences for Families of Binary Mealy Machines](Liu-Linear-Checking-Sequences.pdf). Its [original repository snapshot](https://github.com/Lucifer-St/linear-checking-sequences/tree/ea56475ada484910b37cea40eb6eedadb15f99a4) preserves the original layout. Its code and TeX are also under [v1/](v1/). Use that version for the unrestricted constant estimates.
 
-## Build and cite
+> Xingyun Liu. *Checking Binary Mealy Machines with Few Branch Vertices*. Author preprint, version 2. Zenodo, 2026. [doi:10.5281/zenodo.25773020](https://doi.org/10.5281/zenodo.25773020).
 
-From `source/`, run `pdflatex main.tex` three times using the included bibliography. If you change the references, run BibTeX on `main` after the first pass. For Python and Lean instructions see [REPRODUCE.md](REPRODUCE.md).
+Run pdfLaTeX three times on main.tex in [source/](source/) using the supplied bibliography. Run BibTeX after the first pass if you change the references. See the [reproduction guide](REPRODUCE.md) for the Python tests and optional Lean replay.
 
-> Xingyun Liu. *Linear Checking Sequences for Families of Binary Mealy Machines*. Author preprint, version 1. Zenodo, 2026. [doi:10.5281/zenodo.25738488](https://doi.org/10.5281/zenodo.25738488).
-
-## Rights
-
-Copyright © 2026 Xingyun Liu. The author reserves the rights to the manuscript, figures and TeX source. The Python and Lean code is available under the [Apache License 2.0](LICENSE). See the [scope of the license](RIGHTS.md).
+Copyright © 2026 Xingyun Liu. The author reserves rights to the text, figures and TeX sources. The Python and Lean code is available under [Apache 2.0](LICENSE). See [RIGHTS.md](RIGHTS.md).

@@ -1,0 +1,32 @@
+\subsection{A bounded palette}\label{sec:palette}
+Use $X=\{0,\ldots,m-1\}^2$ with coordinates $(a,b)$ and put $c=-a-b$. First solve the following equations modulo $m$ for $R_0$ and $\beta$.
+\begin{align*}
+ 2a_{R_0x}&=a_x, & b_{R_0x}-a_{R_0x}&=2(a_x+b_x),\\
+ b_{\beta x}&=2b_x, & 2(b_{\beta x}-a_{\beta x})&=-a_x-b_x .
+\end{align*}
+Each row defines a bijection on the grid. Given either point in a row, we can solve for the other because $2$ is invertible modulo $m$.
+
+To turn $R_0$ into one cycle, partition the grid edges between nearest neighbors into four matchings according to direction and the parity of the smaller coordinate along that direction. Process one matching at a time. When the endpoints of an edge are in different current cycles, transpose those two output values. Explicitly, for endpoints $v,w$ update the current permutation $R$ by $R\leftarrow (v\,w)\circ R$. This merges the cycles. Points once joined stay together. Connectivity gives a single cycle $R$ at the end, and each image moves at most one unit per matching in the ordinary grid. Set $\alpha=R^{-1}$.
+
+Return to ordinary integer coordinates and define
+\begin{align*}
+ U_x&=2a_{Rx}-a_x, & V_x&=b_{Rx}-a_{Rx}+2c_x,\\
+ D_x&=2b_x-b_{\beta x}, & T_x&=2(b_{\beta x}-a_{\beta x})-c_x.
+\end{align*}
+These equations give \eqref{eq:recurrences} for $f=\beta$ with $z=b-a$ and hence $\mathcal E(\beta)=0$. Before the transpositions, all four entries are multiples of $m$. Using the coordinate ranges, their quotients lie respectively in
+\[
+ \{0,1\},\qquad \{-4,-3,-2,-1,0\},\qquad \{0,1\},\qquad \{-1,0,1,2,3\}.
+\]
+An image displacement $(i,j)$ adds $(2i,j-i,0,0)$ to the color. There are $41$ integral choices with $|i|+|j|\le4$. This proves the first assertion with at most $100\cdot41$ colors.
+
+\subsection{Short windows}
+Consider two equal windows of $r$ colors in the same family. Write $\Delta$ for the difference of corresponding integer coordinates, and use a prime for the next position. Along $\alpha$, \eqref{eq:recurrences} gives $\Delta a'=2\Delta a$. Since $2^{r-1}>m-1$, the difference vanishes throughout. The coordinate relation \eqref{eq:recover} now gives $\Delta b=2\Delta b'$. Applying the same argument in reverse gives $\Delta b=0$. Along $\beta$, first use $\Delta b'=2\Delta b$ and then $\Delta a'=\Delta a/2$ by \eqref{eq:target}.
+
+Along $\alpha\beta$ we have $\Delta c=-4\Delta c'$ and $4^{r-1}>2(m-1)$, so $\Delta c$ vanishes. At the intermediate $\beta$-images, \eqref{eq:target} shows that both coordinate differences equal $2\Delta b$. The $\alpha$-step now gives $\Delta a'=4\Delta b=-4\Delta a$. Hence also $\Delta a=\Delta b=0$. In every case the starts agree, completing the proof of Lemma~\ref{lem:grid}.
+
+\begin{corollary}\label{cor:few}
+The sum of the cycle counts of $\beta$ and $\alpha\beta$ is at most $(4\log 4100+o(1))n/\log n$.
+\end{corollary}
+\begin{proof}
+Choose one start per cycle. In either family, cycles of length $j$ give distinct $j$-letter words, since identical words have identical periodic extensions. Up to length $\lfloor(\log n)/(2\log 4100)\rfloor$ there are $O(\sqrt n)$ such words in total. All longer cycles together in a family number at most $2n\log(4100)/\log n$.
+\end{proof}

@@ -1,0 +1,8 @@
+\subsection{A single word with no resets}\label{sec:route}
+Order the runs in any fixed way, with the hub layers first. Place the root $W$ counter steps before the start of the first run. Begin with $0^{k+W}$. After a run ending at $s_i$ in layer $j$, apply $d+2j+e$ zeros, where $e=0$ for a basic run and $e=1$ for an extended run. This reaches a reserved position, called a connector, since $i$ is marked and
+\[
+             d\le d+2j+e\le 3d-1<d_i .
+\]
+These connectors are distinct. Subtracting $d$ from the offset $d+2j+e$ and dividing by two recovers the layer $j$ as the quotient and the run type $e$ as the remainder. For a fixed layer and run type, different cycles have different terminal names.
+
+List all reserved positions other than connectors in any order after the last run. At every connector or listed position use $1\,0^W$. Set its 1-target $W$ counter steps before the next desired position, whether that is a run start or the next listed position. Choose the last desired position arbitrarily. This completes the table and the input word. A competitor's actual run starts are still unknown.

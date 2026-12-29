@@ -1,0 +1,16 @@
+\section{The path case}\label{sec:path}
+We obtain a checking word of length $O(k\log k)$ even when every cell has span at most one. We give the construction because a single counter cycle would already violate that restriction for $k>2$.
+
+On $0,\ldots,k-1$ let input 0 act by the matching $A$ that swaps $0$ with $1$, $2$ with $3$, and so on. Input 1 acts by the matching $B$ that swaps $1$ with $2$, $3$ with $4$, and so on. Unmatched points are fixed. The word $v=01$ acts by $T=BA$, a single cycle visiting even numbers in increasing order and odd numbers in decreasing order. Moreover $ATA=T^{-1}$.
+
+Put $p=\lceil6\log k\rceil$. Choose the outputs of input 0 at the successive states of the cycle $T$ so that the cyclic $p$-bit windows beginning at different positions of $T$ are pairwise distinct. To see existence, take independent fair bits. We may suppose $p<k$ since $k$ is sufficiently large. A collision at two starts imposes $p$ equalities forming a loopless multigraph of maximum degree two on bit positions. Each path of edges contributes independent conditions, and a cycle, including a double edge, contributes all but one of its conditions. The collision probability is at most $2^{-p/2}$. Summing over pairs of starts gives a probability at most $\binom{k}{2}2^{-p/2}<1$ of any collision. The 1-outputs can be arbitrary.
+
+Start at 0 and apply
+\begin{equation}\label{eq:path}
+   v^{k+p}\bigl(0v^p\,0v^{p+1}\bigr)^k .
+\end{equation}
+In the prefix, view each copy of $v=01$ as one step and read its first output. The states at the starts of the first $k$ copies must be different in any passing machine because the same following input $v^p$ distinguishes them. They exhaust the state bound. The window starting after $k$ copies forces the initial state again. We have thus named all states, identified the action of $v$, and learned both outputs of $v$ at every state.
+
+An extra 0 followed by at least $p$ copies of $v$ identifies the target of that 0 from the following window. The action of each parenthesized block in \eqref{eq:path} is
+$T^{p+1}AT^pA=T$.
+Thus, over the $k$ repetitions of the block, the sources of its first extra 0 run through every state of the reference machine exactly once. In a passing machine the prefix fixes the source of the first extra 0. Each such jump has an identified target, and the following copies of $v$ have known action. Induction therefore determines the sources of all the extra zeros. This determines $A$ at every state. Now $B=TA^{-1}$, and the second outputs of the copies of $v$ in the prefix give every 1-output. This proves the path bound with unrestricted competitors.

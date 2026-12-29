@@ -1,0 +1,138 @@
+[
+  {
+    "m": 9,
+    "n": 81,
+    "d": 40,
+    "k": 5159,
+    "r": 5,
+    "W": 1960,
+    "u": 119,
+    "marked": 15,
+    "ordinary": 66,
+    "colors": 56,
+    "free_bits": 2997,
+    "cycles": [
+      11,
+      5
+    ],
+    "connectors": 640,
+    "residual": 1279,
+    "length": 5438796,
+    "costs": {
+      "prefix": 7119,
+      "hub_steps": 80658,
+      "local_steps": 1537100,
+      "connector_advances": 50760,
+      "connector_windows": 1255040,
+      "residual_windows": 2508119
+    },
+    "long_bound": 2082,
+    "word_sha256": "d4ffaee203da5f7fb10d129139c8c687d53f4818fa7cc79fadfeb4a9cc96d723",
+    "cases": [
+      {
+        "choice": "self",
+        "checked_cells": 10318,
+        "long_cells": 2082,
+        "response_sha256": "6d0c59f426606cd4e7600c05f3a8303404d1b0a9c9e31b111b6173bb0c402959",
+        "connectors": 640,
+        "residual": 1279,
+        "ordinary_last_self": 66,
+        "ordinary_penultimate_next": 0
+      },
+      {
+        "choice": "next",
+        "checked_cells": 10318,
+        "long_cells": 2082,
+        "response_sha256": "35020a180ca8f943381695d02fd362c611ed50c6bf84cd8bba89cad94f9bec83",
+        "connectors": 640,
+        "residual": 1279,
+        "ordinary_last_self": 66,
+        "ordinary_penultimate_next": 66
+      },
+      {
+        "choice": "alternating",
+        "checked_cells": 10318,
+        "long_cells": 2082,
+        "response_sha256": "0933c8eb246968dbf15404fcb6a92d8e85f4d7e6a270f22560da20e427ce91eb",
+        "connectors": 640,
+        "residual": 1279,
+        "ordinary_last_self": 66,
+        "ordinary_penultimate_next": 34
+      }
+    ],
+    "equal_truncated_length": 5436836,
+    "rejections": [
+      "missing local boundary marker",
+      "open walk did not close",
+      "unknown routing window"
+    ]
+  },
+  {
+    "m": 11,
+    "n": 121,
+    "d": 73,
+    "k": 12556,
+    "r": 5,
+    "W": 3577,
+    "u": 0,
+    "marked": 17,
+    "ordinary": 104,
+    "colors": 58,
+    "free_bits": 8470,
+    "cycles": [
+      13,
+      5
+    ],
+    "connectors": 1314,
+    "residual": 2409,
+    "length": 18922436,
+    "costs": {
+      "prefix": 16133,
+      "hub_steps": 147472,
+      "local_steps": 5247042,
+      "connector_advances": 190895,
+      "connector_windows": 4701492,
+      "residual_windows": 8619402
+    },
+    "long_bound": 3966,
+    "word_sha256": "c277af09fd0a408beb10a00985f7193a0c3de63a7bc55c6160e0b9a1364bb43a",
+    "cases": [
+      {
+        "choice": "self",
+        "checked_cells": 25112,
+        "long_cells": 3966,
+        "response_sha256": "7768bf199e33c2f80b3f9dcac03bf9ac77e3474c0c8ca3a65f1c1e9e3e7c6ee0",
+        "connectors": 1314,
+        "residual": 2409,
+        "ordinary_last_self": 104,
+        "ordinary_penultimate_next": 0
+      },
+      {
+        "choice": "next",
+        "checked_cells": 25112,
+        "long_cells": 3966,
+        "response_sha256": "c694959c46012405cb13fd2c70deea2e67a1709b6f35456e5a3b2c9b0ad93756",
+        "connectors": 1314,
+        "residual": 2409,
+        "ordinary_last_self": 104,
+        "ordinary_penultimate_next": 104
+      },
+      {
+        "choice": "alternating",
+        "checked_cells": 25112,
+        "long_cells": 3966,
+        "response_sha256": "e563b7d6158602922244a21c20ed455cc52ed4da243a1cc0c0340c75daac1231",
+        "connectors": 1314,
+        "residual": 2409,
+        "ordinary_last_self": 104,
+        "ordinary_penultimate_next": 104
+      }
+    ],
+    "equal_truncated_length": 18918859,
+    "rejections": [
+      "missing local boundary marker",
+      "open walk did not close",
+      "unknown routing window"
+    ]
+  }
+]

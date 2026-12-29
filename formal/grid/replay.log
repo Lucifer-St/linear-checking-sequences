@@ -1,0 +1,105 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+verify.py  sha256=81234e99198ed453979ed7bfeb3d173ef01ae3277496c3fa9cc046816488d84e
+Building AffineEnergy.lean  sha256=4d28a2e5b3356698fe062656433c7c3d1c3a9b0dfcd6d90f66e18a4766371549
+Building NamedRigidity.lean  sha256=04c289ebb0a2e88bf4a2a1bbfb427542fe89a6dbd3bf9bd3234d0a21a4b9d255
+Building GridSplice.lean  sha256=330b568a56a7e4df3c3b7dbee889cb633373fc4511a87daee90c7bd6f6732912
+Building GridWindows.lean  sha256=45f872b0ad12cbea076ac81d39f827ac773caaad14fd379fbd7412bd1aaa54c8
+Building GridWords.lean  sha256=8b645ec764ae030914efc2b32564ec43f0b534093e6e580298102b5413b04ee1
+Building GridStitch.lean  sha256=737b53c721b9286f1269b1fff39256810046eca9251e142402354a32997d045f
+Building GridMatrices.lean  sha256=913d8441b9efe4e3a17ba6ed49cb80313e60a2f7b1514d15eefd6d3270bf460c
+Building GridPalette.lean  sha256=d087d520fedb42bb60153f3e003c574d286418e33310d08e2f4fb190ba358f98
+Building GridTheorem.lean  sha256=63ea18d9d64fe2691458a176c240e8fbe4271802f8ec83acbcd25f9c3a99f454
+Building GridRename.lean  sha256=7185aaea0bcf5c6dfda58b5aaffa62c7cbf1dd9d13e973567813d26667b17391
+Building GridAudit.lean  sha256=2800f07a1e4c8c7bae8c1634beb080a20a5c03f026c3959049d5e6000e9ff418
+AffineEnergy.white_expand uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.black_expand uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.decompose uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.energy_eq uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.squares_zero_iff uses [propext, Quot.sound]
+AffineEnergy.energy_zero_iff uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.transfer uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.affine_unique uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.nextA_of_ports uses [propext, Quot.sound]
+AffineEnergy.nextB_of_ports uses [propext, Quot.sound]
+AffineEnergy.nextC_of_ports uses [propext, Quot.sound]
+AffineEnergy.Alignment.matchA uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.Alignment.matchB uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.Alignment.matchC uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.views_of_alignments uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.transfer_aligned uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.Named.System.pairings uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.Named.pull_system uses [propext, Quot.sound]
+AffineEnergy.Named.pull_views uses [propext, Quot.sound]
+AffineEnergy.Named.pull_zero uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.Named.recover_rows uses [propext, Classical.choice, Quot.sound]
+AffineEnergy.Named.named_rigidity uses [propext, Classical.choice, Quot.sound]
+AffineGrid.Permut.maps uses [propext, Classical.choice, Quot.sound]
+AffineGrid.Reach.refl uses []
+AffineGrid.Reach.next uses []
+AffineGrid.Reach.trans uses []
+AffineGrid.closed_back uses [propext, Classical.choice, Quot.sound]
+AffineGrid.Reach.reverse uses [propext, Classical.choice, Quot.sound]
+AffineGrid.Reach.inverse uses [propext, Classical.choice, Quot.sound]
+AffineGrid.exchange_twice uses [propext, Classical.choice, Quot.sound]
+AffineGrid.splice_joins uses [propext, Classical.choice, Quot.sound]
+AffineGrid.splice_preserves uses [propext, Classical.choice, Quot.sound]
+AffineGrid.splice_pass uses [propext, Classical.choice, Quot.sound]
+AffineGrid.separated uses [propext, Quot.sound]
+AffineGrid.row_system uses [propext, Quot.sound]
+AffineGrid.zero_rows uses [propext, Quot.sound]
+AffineGrid.row_separated uses [propext, Quot.sound]
+AffineGrid.resolve_projections uses [propext, Classical.choice, Quot.sound]
+AffineGrid.step_alpha uses [propext, Classical.choice, Quot.sound]
+AffineGrid.step_beta uses [propext, Classical.choice, Quot.sound]
+AffineGrid.step_product uses [propext, Classical.choice, Quot.sound]
+AffineGrid.product_power uses [propext, Quot.sound]
+AffineGrid.all_windows uses [propext, Classical.choice, Quot.sound]
+AffineGrid.rotate_map uses [propext]
+AffineGrid.relabel uses [propext, Classical.choice, Quot.sound]
+AffineGrid.SameReading.conjugate uses [propext, Classical.choice, Quot.sound]
+AffineGrid.Conjugate.wordIso uses []
+AffineGrid.cycles_exist uses [propext, Classical.choice, Quot.sound]
+AffineGrid.Conjugate.reading uses [propext, Classical.choice, Quot.sound]
+AffineGrid.reading_iff uses [propext, Classical.choice, Quot.sound]
+AffineGrid.grid_size uses [propext, Quot.sound]
+AffineGrid.Nearby.trans uses [propext, Quot.sound]
+AffineGrid.stitch uses [propext, Classical.choice, Quot.sound]
+AffineGrid.double_half uses [propext, Quot.sound]
+AffineGrid.half_double uses [propext, Quot.sound]
+AffineGrid.double_carry uses [propext, Quot.sound]
+AffineGrid.shift_repr uses [propext, Quot.sound]
+AffineGrid.unshift uses [propext, Quot.sound]
+AffineGrid.reshift uses [propext, Quot.sound]
+AffineGrid.shift_carry uses [propext, Quot.sound]
+AffineGrid.divisible uses [propext, Quot.sound]
+AffineGrid.base_ranges uses [propext, Classical.choice, Quot.sound]
+AffineGrid.diamond uses [propext, Classical.choice, Quot.sound]
+AffineGrid.packing uses [propext, Classical.choice, Quot.sound]
+AffineGrid.palette_covers uses [propext, Classical.choice, Quot.sound]
+AffineGrid.decoded_windows uses []
+AffineGrid.grid_energy uses [propext, Classical.choice, Quot.sound]
+AffineGrid.grid_rigid uses [propext, Classical.choice, Quot.sound]
+AffineGrid.grid_theorem uses [propext, Classical.choice, Quot.sound]
+AffineGrid.single_tour uses [propext, Classical.choice, Quot.sound]
+AffineGrid.align_cycles uses [propext, Classical.choice, Quot.sound]
+AffineGrid.Renaming.push_perm uses [propext, Quot.sound]
+AffineGrid.Renaming.move_tours uses [propext, Quot.sound]
+AffineGrid.Renaming.move_reading uses [propext, Quot.sound]
+AffineGrid.Renaming.move_windows uses []
+AffineGrid.prescribed_grid uses [propext, Classical.choice, Quot.sound]
+AffineGrid.ceiling_iff uses [propext, Classical.choice, Quot.sound]
+Audited 77 declarations
+replaying AffineEnergy
+replaying NamedRigidity
+replaying GridSplice
+replaying GridWindows
+replaying GridWords
+replaying GridStitch
+replaying GridMatrices
+replaying GridPalette
+replaying GridTheorem
+replaying GridRename
+replaying GridAudit
+OK: 11 modules rebuilt and replayed, 77 declarations audited.
+Main result: AffineGrid.prescribed_grid for all odd m and all prescribed m^2-cycles.
+Scope: two directed readings, at most 4100 colors, windows of length 1+k for m <= 2^k.

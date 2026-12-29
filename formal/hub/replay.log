@@ -1,0 +1,65 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+verify.py  sha256=55ea1fe7e4bb1066e449176da881bae37915923fe4d6ab723053005c49170787
+Building walk/AffineEnergy.lean  sha256=4d28a2e5b3356698fe062656433c7c3d1c3a9b0dfcd6d90f66e18a4766371549
+Building walk/NamedRigidity.lean  sha256=04c289ebb0a2e88bf4a2a1bbfb427542fe89a6dbd3bf9bd3234d0a21a4b9d255
+Building walk/OpenWalk.lean  sha256=faeec25873edd02a3b2c813cdf228b9410c95e81c2d2e7a42fbbaed2ebb87162
+Building walk/WalkRigidity.lean  sha256=f5256bd0a5764316cc37ab1b7eb4405891294b730b6f787cf42179f620631b64
+Building walk/ZeroReplay.lean  sha256=d995bfd97915fb75391f9fa4c8d55f470605675de59cb42ce0fea46023a636bb
+Building walk/LayerReplay.lean  sha256=c17d0365372396657910fd72640223fadfe0650f0a3d477d3d24536facfc80a5
+Building walk/CodeRead.lean  sha256=c55e56dd6e69413ba4ef3f4787d8a1022b1ea5268383f1c7fcbd3fef137e0dec
+Building walk/BitSchedule.lean  sha256=b9b9603d5f3d428af8d12a3da75695094441da6cf0d5d708f6b6a8bae9675cf7
+Building BlindHub.lean  sha256=ab66bbe6c76f7ad2ad286cd32061d64471ed8b0492be6521ffca7882f9ed8560
+Building HubMarkers.lean  sha256=961161c3b4c8603e191dafef1ea037b0b81e9a8ea1eff64669c0087beb4ee8af
+Building HubSegments.lean  sha256=b21d1effa2f00ec21ed9c9f13d1e6f51ecf3693fe0bd11c6d8c72017a1f6e89f
+Building HubRuns.lean  sha256=230cb2b731cec5b3a01575717c0bab707d7874c0ca06de70870f8bc9c7222782
+Building HubIdentify.lean  sha256=8f04c9e97a47c884664df4c0964bef4529f473570e7b20b32600800b5ee4cb46
+Building HubAudit.lean  sha256=3d182f1197690c4eb29ca1892d6d3d4384264b4c90fcf90f09f2711d1be55174
+OpenWalk.Sparse.cancel_path uses []
+OpenWalk.Sparse.counter_injective uses [propext, Quot.sound]
+OpenWalk.Sparse.window_slice uses [propext, Quot.sound]
+OpenWalk.Sparse.locate_offset uses [propext, Quot.sound]
+OpenWalk.Sparse.last_two uses [propext, Classical.choice, Quot.sound]
+OpenWalk.Sparse.blind_recovery uses [propext, Quot.sound]
+OpenWalk.Sparse.path_succ uses []
+OpenWalk.Sparse.quiet_data uses [propext]
+OpenWalk.Sparse.quiet_zeros uses [propext]
+OpenWalk.Sparse.Quiet.skip uses [propext, Quot.sound]
+OpenWalk.Sparse.Quiet.last uses []
+OpenWalk.Sparse.Headers.of_words uses [propext]
+OpenWalk.Sparse.Headers.classify uses [propext, Quot.sound]
+OpenWalk.Sparse.Headers.markers uses [propext, Quot.sound]
+OpenWalk.Sparse.front_eq uses [propext]
+OpenWalk.Sparse.Scheme.next_start uses [propext, Quot.sound]
+OpenWalk.Sparse.Scheme.intended uses [propext, Quot.sound]
+OpenWalk.Sparse.Scheme.advance uses [propext, Quot.sound]
+OpenWalk.Sparse.terminal_code uses [propext, Quot.sound]
+OpenWalk.Sparse.Scheme.read uses [propext, Quot.sound]
+OpenWalk.Sparse.trial_eq uses [propext, Classical.choice, Quot.sound]
+OpenWalk.Sparse.name_at uses [propext, Quot.sound]
+OpenWalk.Sparse.Runs.decode uses [propext, Classical.choice, Quot.sound]
+OpenWalk.Sparse.recover_layer uses [propext, Classical.choice, Quot.sound]
+OpenWalk.Sparse.map_injective uses [propext, Quot.sound]
+OpenWalk.Sparse.Scheme.unique_end uses [propext, Quot.sound]
+OpenWalk.Sparse.Scheme.hub_targets uses [propext, Classical.choice, Quot.sound]
+OpenWalk.Sparse.Scheme.ordinary_target uses [propext, Classical.choice, Quot.sound]
+OpenWalk.Sparse.Scheme.main_targets uses [propext, Classical.choice, Quot.sound]
+OpenWalk.Sparse.Scheme.identify uses [propext, Classical.choice, Quot.sound]
+Audited 30 declarations
+replaying AffineEnergy
+replaying NamedRigidity
+replaying OpenWalk
+replaying WalkRigidity
+replaying ZeroReplay
+replaying LayerReplay
+replaying CodeRead
+replaying BitSchedule
+replaying BlindHub
+replaying HubMarkers
+replaying HubSegments
+replaying HubRuns
+replaying HubIdentify
+replaying HubAudit
+OK: 14 modules rebuilt and replayed, 30 declarations audited.
+OpenWalk.Sparse.blind_recovery: arbitrary first target, named basic endpoint.
+OpenWalk.Sparse.Headers.markers: both markers from literal block headers and tails.
+OpenWalk.Sparse.Scheme.identify: conditional rooted isomorphism from one transcript.

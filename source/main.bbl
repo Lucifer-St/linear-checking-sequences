@@ -1,40 +1,24 @@
 \begin{thebibliography}{10}
 
-\bibitem{lifts}
-Yonatan Bilu and Nathan Linial.
-\newblock {Ramanujan} signing of regular graphs.
-\newblock {\em Combin. Probab. Comput.}, 13(6):911--912, 2004.
+\bibitem{ast}
+Noga Alon, Paul Seymour, and Robin Thomas.
+\newblock A separator theorem for nonplanar graphs.
+\newblock {\em J. Amer. Math. Soc.}, 3(4):801--808, 1990.
 
-\bibitem{bitrade}
-Nicholas~J. Cavenagh, Ale{\v s} Dr{\'a}pal, and Carlo H{\"a}m{\"a}l{\"a}inen.
-\newblock {Latin} bitrades derived from groups.
-\newblock {\em Discrete Math.}, 308(24):6189--6202, 2008.
+\bibitem{beame}
+Paul Beame, Allan Borodin, Prabhakar Raghavan, Walter~L. Ruzzo, and Martin Tompa.
+\newblock Time-space tradeoffs for undirected graph traversal by graph automata.
+\newblock {\em Inform. and Comput.}, 130(2):101--129, 1996.
 
-\bibitem{debruijn}
-N.~G. de~Bruijn.
-\newblock A combinatorial problem.
-\newblock {\em Nederl. Akad. Wetensch. Proc.}, 49(7):758--764, 1946.
-
-\bibitem{triangle}
-Ale{\v s} Dr{\'a}pal, Carlo H{\"a}m{\"a}l{\"a}inen, and V{\'i}t{\v e}zslav Kala.
-\newblock {Latin} bitrades, dissections of equilateral triangles, and abelian groups.
-\newblock {\em J. Combin. Des.}, 18(1):1--24, 2010.
+\bibitem{brt}
+Allan Borodin, Walter~L. Ruzzo, and Martin Tompa.
+\newblock Lower bounds on the length of universal traversal sequences.
+\newblock {\em J. Comput. System Sci.}, 45(2):180--203, 1992.
 
 \bibitem{fujiwara}
 H.~Fujiwara and K.~Kinoshita.
 \newblock Design of diagnosable sequential machines utilizing extra outputs.
 \newblock {\em IEEE Trans. Comput.}, C-23(2):138--145, 1974.
-
-\bibitem{fujiwara75}
-H.~Fujiwara, Y.~Nagao, T.~Sasao, and K.~Kinoshita.
-\newblock Easily testable sequential machines with extra inputs.
-\newblock {\em IEEE Trans. Comput.}, C-24(8):821--826, 1975.
-
-\bibitem{grunskii}
-I.~S. Grunskii.
-\newblock A checking experiment with a highly interactive diagnozed automaton.
-\newblock {\em Avtomat. i Telemekh.}, pages 138--141, 1972.
-\newblock No.~3 (in Russian).
 
 \bibitem{hennie}
 F.~C. Hennie.
@@ -56,20 +40,22 @@ Guy-Vincent Jourdan, Hasan Ural, H{\"u}sn{\"u} Yenig{\"u}n, and Ji~Chao Zhang.
 \newblock Lower bounds on lengths of checking sequences.
 \newblock {\em Formal Aspects Comput.}, 22(6):667--679, 2010.
 
+\bibitem{kgk}
+V.~B. Kudryavtsev, I.~S. Grunskii, and V.~A. Kozlovskii.
+\newblock Analysis and synthesis of abstract automata.
+\newblock {\em Fundam. Prikl. Mat.}, 15(4):101--175, 2009.
+\newblock In Russian, \url{https://www.mathnet.ru/eng/fpm1240}. English translation in J. Math. Sci., 169 (2010), pp.~481--532, \href{https://doi.org/10.1007/s10958-010-0058-z}{doi:10.1007/s10958-010-0058-z}.
+
 \bibitem{lee}
 David Lee and Mihalis Yannakakis.
 \newblock Principles and methods of testing finite state machines---a survey.
 \newblock {\em Proc. IEEE}, 84(8):1090--1123, 1996.
 
-\bibitem{lin}
-Gordon~K. Lin and Premachandran~R. Menon.
-\newblock Totally preset checking experiments for sequential machines.
-\newblock {\em IEEE Trans. Comput.}, C-32(2):101--108, 1983.
-
-\bibitem{lipton}
-Richard~J. Lipton and Robert~Endre Tarjan.
-\newblock A separator theorem for planar graphs.
-\newblock {\em SIAM J. Appl. Math.}, 36(2):177--189, 1979.
+\bibitem{vone}
+Xingyun Liu.
+\newblock Linear checking sequences for families of binary {Mealy} machines.
+\newblock Zenodo preprint, version 1, 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.25738488}.
 
 \bibitem{lab}
 {Lucifer-St}.
@@ -88,11 +74,6 @@ Richard~J. Lipton and Robert~Endre Tarjan.
 \newblock {B.S.} thesis, {MIT} Department of Electrical Engineering, 1972.
 \newblock \href{https://mit.alma.exlibrisgroup.com/view/sru/01MIT_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id=990005551810106761}{{MMS} 990005551810106761}, {OCLC} 24272066.
 
-\bibitem{coverage}
-A.~Petrenko, G.~von Bochmann, and M.~Yao.
-\newblock On fault coverage of tests for finite state specifications.
-\newblock {\em Comput. Networks ISDN Systems}, 29(1):81--106, 1996.
-
 \bibitem{petrenko}
 Alexandre Petrenko, Florent Avellaneda, Roland Groz, and Catherine Oriat.
 \newblock From passive to active {FSM} inference via checking sequence construction.
@@ -103,15 +84,5 @@ Alexandre Petrenko, Florent Avellaneda, Roland Groz, and Catherine Oriat.
 \newblock {Progress Report IX, July 1971 to July 1972}.
 \newblock {DTIC} AD0756689, Massachusetts Institute of Technology, February 1973.
 \newblock Section~{IX}, ``Theory of Automata'' (F.~C. Hennie), pp.~109, 117, 122.
-
-\bibitem{tolma}
-L.~A. Tolmachevskaya.
-\newblock Cyclic check experiments with group automata.
-\newblock {\em Cybernet. Systems Anal.}, 41(3):343--353, 2005.
-
-\bibitem{overlap}
-Hasan Ural and Fan Zhang.
-\newblock Reducing the lengths of checking sequences by overlapping.
-\newblock In {\em Testing of Communicating Systems ({TestCom} 2006)}, pages 274--288. Springer, 2006.
 
 \end{thebibliography}

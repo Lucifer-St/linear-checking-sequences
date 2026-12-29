@@ -1,0 +1,39 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+verify.py  sha256=9da1f7d9a5d97c4b853c2660af58a887e658b8c8d4eaafea718062ca3c53bbf9
+Building MatchingTrace.lean (-j1, warnings as errors)  sha256=6b012ae768343bbf377f7a3ff74103f61e0a172da8b9510553ad4f51f0233e55
+Building MatchingRecovery.lean (-j1, warnings as errors)  sha256=801256933119b253e38c0313bbe38a8ca40ffee7669fd013fe3f6824bfc99c20
+Building MatchingExample.lean (-j1, warnings as errors)  sha256=aed7227c03ea1beefaaf3b37d0c78a37172952f9f37cf0faf4c8dc4c68c175e7
+Building MatchingAudit.lean (-j1, warnings as errors)  sha256=250af71796819ad3cabeb1ed7113dde85650aba079ba6612f685d24cbba63b99
+MatchingSwitch.Switch.move_false uses []
+MatchingSwitch.Trial.offset_step uses [propext, Quot.sound]
+MatchingSwitch.Trial.restart uses [propext, Quot.sound]
+MatchingSwitch.EvenVisits.stretch uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.EvenVisits.exit uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.Switch.exchange uses [propext]
+MatchingSwitch.switched_path uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.same_output uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.Switch.same_offset uses []
+MatchingSwitch.offsets_agree uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.potential uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.gradient_of_no_join uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.join_of_nongradient uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.mate_of_join uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.recover_pair uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.recover_matching uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.Hom.path uses []
+MatchingSwitch.no_hom_to_original uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.no_hom_of_different_matchings uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.realizations uses [propext, Classical.choice, Quot.sound]
+MatchingSwitch.Example.support uses [propext, Quot.sound]
+MatchingSwitch.Example.compatible uses [propext, Quot.sound]
+MatchingSwitch.Example.visits uses [propext, Quot.sound]
+MatchingSwitch.Example.admissible uses [propext, Quot.sound]
+MatchingSwitch.Example.adjacent_join uses [propext, Classical.choice, Quot.sound]
+Audited 25 declarations
+replaying MatchingTrace
+replaying MatchingRecovery
+replaying MatchingExample
+replaying MatchingAudit
+OK: 4 modules rebuilt and replayed, 25 declarations audited.
+Scope: visit parity, used-cell gradients, source coincidences and matching recovery.
+Conditional on compatible templates, even visits, endpoint exclusion and nongradients.

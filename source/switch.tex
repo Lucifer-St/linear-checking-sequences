@@ -1,0 +1,90 @@
+\section{Counting realizations of a record}\label{sec:switch}
+Fix a record of length $L$, its reference path $q_0,\ldots,q_L$, and put $N=\oname(M,u)$. Rooted isomorphisms preserve the equality relation on path positions. This gives a way to distinguish realizations without identifying their state names.
+
+We use an idea from universal traversal sequences. Borodin, Ruzzo, and Tompa~\cite{brt} switch edges between two copies of a graph and impose parity constraints on walks. Beame et al.~\cite[Sec.~4.1]{beame} use the method to preserve observations between marked positions and to relate the cost of a walk to the distances it covers. Our state bound rules out simply making a second copy. We find interchangeable pieces \emph{inside} a given machine, and recover a pairing of these pieces from the new path. In particular we need no agreement about the destinations of edges leaving different pieces.
+
+\subsection{Unseen cells}
+Let $u_0$ count cells never used. Then
+\begin{equation}\label{eq:unused}
+   \log N\ \ge\ (u_0/2)\log k .
+\end{equation}
+Let $z_0$ be the number of states absent from the entire sequence $q_0,\ldots,q_L$. Both cells of each absent state are unused, so $2z_0\le u_0$. Arrange these $z_0$ states in a chain of 0-transitions ending at the root. The remaining $u_0-z_0$ unused cells can each have an arbitrary target among all $k$ states, keeping their outputs fixed. Any isomorphism between two such realizations fixes every state on the path. It must also fix each absent state by its 0-distance to the root among the absent states. The choices therefore give $k^{u_0-z_0}\ge k^{u_0/2}$ classes. In particular a checking word uses every cell.
+
+\subsection{A local switch}
+A \emph{block} $A$ is an ordered set of $h$ states. A block containing $q_0$ or $q_L$ is an \emph{endpoint block}. For the switch we take only blocks containing neither endpoint. A \emph{visit} to $A$ is a maximal nonempty interval of source positions in $A$. It includes the step leaving $A$ and excludes the step entering it. Write $v(A)$ for the number of visits and $u(A)$ for the number of unused cells based in $A$.
+
+Keep a template in local numbers $1,\ldots,h$. Record a blank for an unused cell. For each used cell record its output and its target, using one symbol $\ast$ for all targets outside $A$. Introduce a bit $x_e$ on each used cell, with one equation over $\Ftwo$ for each visit,
+\begin{equation}\label{eq:visit}
+   \sum_{i\ \mathrm{in\ the\ visit}}x_{(q_i,b_i)}=0 .
+\end{equation}
+Repeated steps count with multiplicity. Call a vector a gradient if some labels $z_1,\ldots,z_h$ give $x_e=z_i+z_j$ for every used internal cell $i\to j$ and $x_e=z_i$ for every used exit from $i$. The gradients form a subspace of dimension at most $h$, since the map from labels to vectors is linear. If
+\begin{equation}\label{eq:deficient}
+    v(A)<h-u(A),
+\end{equation}
+the solution space has dimension at least $2h-u(A)-v(A)>h$. Choose one solution that is not a gradient. The template together with this vector is the \emph{signature} of $A$. We make the choice separately for each block.
+
+\begin{lemma}[Recovering the pairing]\label{lem:matching}
+Take any disjoint blocks satisfying \eqref{eq:deficient}. Pair any number of them subject to equal signatures within each pair. There is a realization of the record on the same state set from which the pairing can be recovered, given the original path and blocks, even if the states of the realization are renamed.
+\end{lemma}
+
+\begin{proof}
+The following exchange is called a switch. Within each pair, exchange the two actual targets of each corresponding pair of used cells with $x_e=1$. Keep all other targets, all outputs, and the root unchanged. Call the blocks in a pair sides 0 and 1. During an original visit, the new path starts at the original state and stays at the same local numbers. Its side differs from the original side by the sum of the preceding bits of that visit. At an internal step the side changes exactly when the switch bit is one, and the common template ensures the correct output. At the exit the accumulated difference equals the exit bit by \eqref{eq:visit}, so the new step takes the original actual target. Thus the next visit begins at the original state, even for consecutive visits to two blocks paired with one another. Induction over the visits proves that the response is unchanged.
+
+For each pair, some two source positions originally in opposite blocks must now coincide. Suppose no such coincidence occurs. Consider a local number $i$ that occurs as a source. Since the templates agree on which cells are used, $i$ occurs as a source on both original sides. For each original side, collect the new sides at all such occurrences of $i$. These two nonempty sets would be disjoint. Since there are only two sides, each set would be a singleton. The change of side would be one fixed bit $z_i$ at each local number $i$ that occurs. We may assign arbitrary bits at the remaining local numbers. Internal steps now give $x_e=z_i+z_j$, and the parity equation at an exit gives $x_e=z_i$, even for coincident external targets. This makes $x$ a gradient, a contradiction.
+
+Conversely, source positions from two different original blocks can coincide on the new path only if those blocks were paired. This criterion recovers exactly the pairing using just equality of source positions.
+\end{proof}
+
+\subsection{Counting entrances}
+For endpoint blocks count $v(A)$ as the number of steps from outside to inside. This agrees with the earlier convention on every other block.
+\begin{lemma}\label{lem:charge}
+Let disjoint ordered blocks of size at most $H\ge1$ contain $V$ states in total. Suppose at most $\sigma$ different signatures, including block size, are possible for their nonendpoint blocks satisfying \eqref{eq:deficient}. For all sufficiently large $k$,
+\begin{equation}\label{eq:charge}
+  \sum_A v(A)\ \ge\ V-2H-H\sigma\sqrt{k}
+                   -26H\,\frac{\log N}{\log k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Ignore the at most two endpoint blocks. For any block failing \eqref{eq:deficient}, its deficit $|A|-v(A)$ is at most $u(A)$. Summing these deficits gives at most $u_0$. Among the others, signature classes of size below $\sqrt{k}$ cover at most $H\sigma\sqrt{k}$ states. For a class of $b\ge\sqrt{k}$ blocks, fix two halves of size $a=\lfloor b/2\rfloor$, leaving a possible extra block unpaired. Each bijection between the halves gives a pairing. Lemma~\ref{lem:matching} allows the choices in all classes simultaneously. For large $k$,
+\[
+ \log(a!)\ge (a/2)\log(a/2)\ge (b/24)\log k .
+\]
+Thus all large classes together contain at most $24\log N/\log k$ blocks. Their contribution to the deficit is at most $24H\log N/\log k$. Together with the loss of at most $2H$ states in endpoint blocks and the bound $u_0\le 2\log N/\log k$ from \eqref{eq:unused}, this proves \eqref{eq:charge}.
+\end{proof}
+
+\subsection{Proof of the lower bounds}\label{sec:intervals}
+We prove Theorem~\ref{thm:list} and deduce the lower bounds in Theorem~\ref{thm:main}. The other two restrictions reduce to vertex deletion, possibly with a change of width. Deleting the source of each long cell leaves bandwidth at most $w$ after the order is compressed. Deleting all branch vertices leaves paths, isolated vertices and cycles, of bandwidth at most two. For a cycle numbered in order from $0$ to $s-1$, use the order $0,s-1,1,s-2,\ldots$. We therefore work with the width bound $w$ enlarged to $\max\{w,2\}$.
+
+Let $Z$ consist of at most $t$ deleted vertices and fix the order of the remainder. Take $c=1/(16\log(8w+9))$ and $H=\lfloor c\dd\rfloor$. If $c\dd<2$, then $L\le (c/2)k\dd$ implies $u_0\ge k$. Equation~\eqref{eq:unused} gives Theorem~\ref{thm:list} in this range since $\dd\ge1/3$.
+
+Otherwise partition the order into intervals of length $H$ with a uniformly random shift modulo $H$, truncating at both ends. Discard every interval containing the target of a directed transition with source in $Z$. The outdegree bound gives at most $2t$ discarded intervals, so
+\[
+  V\ge k-t-2tH\ge (1-3c)k .
+\]
+Here $H\ge2$ and $tH\le ck$. In each retained interval a used target is specified by a signed offset of absolute value at most $w$ or the outside symbol. Including the output, switch bit and blank option gives
+\[
+   \sigma\le H(8w+9)^{2H}\le k^{1/8+o(1)} .
+\]
+Every entrance counted has both ends outside $Z$. A fixed step between such endpoints can be counted only if it crosses an interval boundary, an event of probability at most $w/H$. Taking expectations over the random shift in \eqref{eq:charge} gives
+\begin{equation}\label{eq:metric}
+    \frac{wL}{H}+26H\frac{\log N}{\log k}\ \ge\ k/2 .
+\end{equation}
+Using $c\dd/2\le H\le c\dd$ proves Theorem~\ref{thm:list} by taking $a_w$ sufficiently small. Setting $N=1$ proves the lower bounds of Theorem~\ref{thm:main}.
+
+\subsection{A consequence for graph minors}
+The argument also applies without a linear order. We include the consequence because trees can have many branch vertices and still cannot attain linear checking length.
+
+\begin{corollary}\label{cor:minor}
+For any fixed excluded minor, specifications avoiding that minor require checking length at least
+$(1/2-o(1))k\log\log k$.
+The same estimate holds for records with $\log N=o(k\log\log k)$.
+\end{corollary}
+\begin{proof}
+Set $H=\lfloor\log k/(16\log\log k)\rfloor$. The separator theorem of Alon, Seymour, and Thomas~\cite{ast} gives a set $Z$ of $O(k/\sqrt H)$ vertices whose deletion leaves components of size at most $H$. Excluding a fixed graph as a minor also excludes the clique on its number of vertices. To obtain the size bound, recursively separate each subproblem of size $s>H$ into parts of size at most $2s/3$, charging $O(1/\sqrt s)$ per vertex at that stage. Along each chain the sum is $O(1/\sqrt H)$ by geometric decay.
+
+Let $B_j$ be the set of vertices at directed distance at most $j$ from $Z$. It has size at most $(2^{j+1}-1)|Z|$. For each $j$ use as blocks the undirected components outside $B_j$. Since $B_j$ contains $Z$, these have size at most $H$. With an arbitrary local numbering, $\sigma\le H(4H+5)^{2H}\le k^{1/8+o(1)}$. Each entrance comes from $B_j$ and moves from directed distance $j$ to $j+1$. Consequently a step is charged at most once across the layers. Applying \eqref{eq:charge} at each layer and summing over $0\le j<h_0$ with $h_0=\lfloor(\log H)/2\rfloor$ gives
+\[
+ L\ge h_0(k-o(k))-O(2^{h_0}|Z|)\ge (1/2-o(1))k\log\log k .
+\]
+Here the loss $O(H\log N/\log k)$ is $o(k)$ in each layer. We have summed costs of steps, without assuming independent switch choices across layers.
+\end{proof}

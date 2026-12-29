@@ -1,0 +1,5 @@
+# Formal replay receipts record the exact bytes of these inputs.
+*.lean -text
+**/verify.py -text
+**/replay.log -text
+*.pdf binary

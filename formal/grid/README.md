@@ -73,5 +73,5 @@ transitive axiom dependencies of 77 declarations, including the main
 theorem. The allowlist is `propext`, `Classical.choice` and `Quot.sound`.
 The script separately runs `leanchecker -v` on each module and requires
 an explicit replay confirmation. Add `--record` to replace
-`replay.log` after all checks succeed. The log records compiler
+[replay.log](replay.log) after all checks succeed. The log records compiler
 identity, source SHA-256 hashes, the audit and the individual replay results.

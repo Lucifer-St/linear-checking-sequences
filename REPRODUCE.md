@@ -1,25 +1,23 @@
 # Reproduction guide
 
-**Linear Checking Sequences for Families of Binary Mealy Machines**  
-Xingyun Liu
+Companion to *Checking Binary Mealy Machines with Few Branch Vertices* by Xingyun Liu. All commands run offline from the root of the extracted archive. Use a writable directory. Python 3.10 or newer suffices for the finite tests. They use only the standard library. The optional proof replay requires the official Lean 4.36.0 toolchain, including leanchecker. No Mathlib checkout is needed.
 
-This supplement is self-contained for local testing with Python 3.10 or newer and Lean 4.36.0. No package installation, network access, random data download or external service is needed by the checks. Run from the directory containing this file. Keep Python assertions enabled. For a different Lean location, pass the absolute path to its executable.
+    python -B reproduce.py
+    python -B reproduce.py --lean /absolute/path/to/bin/lean
 
-~~~sh
-python -B reproduce.py --part python
-python -B reproduce.py --part formal --lean /absolute/path/to/lean
-~~~
+On Windows use the path ending in lean.exe. The second command runs the finite tests and then all three proof replays. Each build starts in a fresh temporary directory and imports the bundled Lean libraries. The checkers compare the compiler version, make warnings fatal, audit the axioms of the listed declarations and replay the modules. The runner also compares source hashes and audit summaries to the accompanying logs. The audited axiom allowlist consists of propext, Classical.choice and Quot.sound. The counts are per build and can include overlapping dependencies. They do not count independent mathematical results.
 
-With Lean on PATH a single `python -B reproduce.py` runs both parts. The walk verifier writes intermediate objects to `formal/walk/.build`. The grid, carry and code verifiers use temporary directories. They verify the version, compile with warnings as errors, audit declarations for nonstandard axioms and invoke leanchecker. Run a verifier with `--record` to create its local `replay.log`. The two copies of the affine foundation in grid and walk belong to independent builds. Audit counts overlap.
+## Finite tests
 
-## What is checked
+* Section 2. The script tests/pairings.py constructs eight adjacent two-state blocks on 17 states. The 41-letter word has a complete visit to each block. The script switches a loop and an exit, enumerates all 764 partial pairings including the empty pairing, and compares responses and equality patterns of source states. It reconstructs the pairing from the original blocks and the new path. The final-state assertion is a check on this example, never an observation supplied to an inference procedure.
+* Section 3. The script tests/path_check.py explores every transition and output compatible with one record for each state bound from 2 to 6. It names states by first occurrence and branches on destinations, including an unseen one when possible. A surviving partial assignment with a missing state or untested cell would fail the test. The examples have one marked state on the cycle. They use the word from the paper, including windows that can wrap for small k. They do not use the asymptotic probability estimate.
+* Section 5. The emitter and the decoder in tests/sparse/ are separate. The decoder receives the state bound, the input and the response. Six full tables are recovered. Parsed output must agree with results.json. Negative controls alter the overlap, a boundary, and the final target. See [the test description](tests/sparse/README.md) for the parameter choices. The fixtures exercise the layout at fixed d and m outside the asymptotic regime for d. No exhaustive search over arbitrary competitors is claimed for them.
+* The separate script tests/sparse/no_marker.py reproduces a pair of nonisomorphic machines giving identical responses in a variant **without** the boundary markers. It checks that restoring the markers separates that pair. This test concerns a discarded variant of Section 5.
 
-* Sections 2 and 3. `checks/core` implements the affine certificate and tests both positive and malformed inputs. `checks/tiny.py` enumerates the seven-point example and a small grid, tests the two-column example and replays the singleton exchange. `formal/grid` proves the odd-square, prescribed-cycle theorem. The Lean reading relation uses explicit witnesses of directional color-preserving correspondence.
-* Sections 4 and 5. `formal/walk` proves endpoint recognition and rooted-table recovery from one matching bit record **conditional on the reference layout and schedule hypotheses**. `checks/compact.py` uses helpers from binary_linear.py. Some small tests shorten the windows after checking injectivity directly. The checked cases use fixed 1-outputs. Independent output freedom is a mathematical argument.
-* Section 6. `formal/carry` proves the reconciliation identity and named rigidity for independently matched readings, including variable multipliers. `formal/code` checks the local eight-bit rule. It verifies precisely the ordinary and zero-padded boundary words. The reduction of real gaps to those words is in the paper.
-* `checks/short.py` tests the ten-bit construction. `checks/eight.py` tests the eight-bit construction with long and short checks. Both programs compare recovered and generated rooted tables. The step boundaries are public, since the input word is prepared in advance. The small test instances are selected to exercise the different branches. See the corresponding Markdown notes for the finite parameter choices. The sizes do not measure asymptotic constants.
-* Sections 7 to 9. `checks/forest.py` checks both four-state machines, including all four two-letter probes. The separate note forest.md proves a limitation of one exchange method on an infinite family. It is exploratory supplementary work and is not needed by the paper.
+## Formal statements and assumptions
 
-## Limits and provenance
+* [Matching](formal/matching/README.md) proves response preservation, the coincidence criterion and realization separation for compatible selected blocks. Block selection, dimension and counting estimates are mathematical arguments in Section 2.
+* [Grid](formal/grid/README.md) proves the colored reconstruction result for every odd grid size in its domain, including a prescribed cycle. Its statements use explicit witnesses for the directed readings.
+* [Hub recovery](formal/hub/README.md) gives a conditional checking theorem and proves local marker and recovery statements. The schedule and layout hypotheses are properties of the reference table and its input. In particular no alignment is required of the competitor's first step. Construction of complete schedules for every admissible parameter, the choice of asymptotic parameters and the tradeoff remain paper proofs.
 
-There is no end-to-end Lean theorem for the asymptotic bounds. The analytic selection of parameters, schedules, long-window arguments, counting of words, lower bounds and topology results depend on the written proofs. The programs use synthetic examples, not samples of competitors from a population. Agreement on examples is not a uniqueness proof. OpenAI Codex contributed the mathematics, writing, program development and internal checks as disclosed in the manuscript. No external peer review is represented here.
+The three successful builds report 11, 4 and 14 replayed modules and 77, 25 and 30 audited declarations, respectively in grid, matching and hub order. This is partial formal verification. No computational test is required as a premise of the paper.

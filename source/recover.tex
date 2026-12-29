@@ -1,0 +1,47 @@
+\subsection{What a passing machine must do}
+The prefix $0^{k+W}$ determines the whole counter. In any passing machine the states at times $0,\ldots,k-1$ are pairwise distinct because their output windows of length $W$ are distinct on the same input $0^W$. These states exhaust the bound. The window at time $k$ repeats the one at time zero, so after $k$ steps the machine is back at the root. We can now identify all states with counter positions.
+
+\begin{lemma}[Open walks]\label{lem:walk}
+Let $\pi$ be a permutation of a colored $n$-point set whose length-$r$ forward windows are distinct, $r\ge1$. For each cycle of length $\ell$, take a list of $\ell+r$ consecutive colors from the cycle. If walks of one partial function $g$ on this colored set realize all lists from arbitrary starts, then $g$ is a permutation with the same multiset of directed color words as $\pi$.
+\end{lemma}
+\begin{proof}
+Select the first $\ell$ positions of each list. These give $n$ points with distinct windows, since equal points in walks of one partial function would have equal subsequent windows. They exhaust the set. Position $\ell+1$ also starts a full window. This window equals the first one of its list, so the point there must be the first point. The observed steps thus close the cycles and use every point as a source.
+\end{proof}
+
+\paragraph{Recovering the two actions.}
+Fix a layer. Divide the observation into the steps prescribed on the reference. In any basic step the last $p$ zeros read a complete code. The marker $1110$ forces the counter to be at a code start when those zeros begin. Thus even the first step in an incorrectly entered run ends at some block start. In an extended step the basic part likewise ends at a block start. Its code specifies the extension length, which takes the machine to the next block start. Indeed, if the basic part ends at $s_y$, the extension has $d_y\ge40>p$ zeros, the last $p$ of which read the whole code $P_{\alpha y}$.
+
+Use the \emph{endpoints} as the points of the walks in Lemma~\ref{lem:walk}. For every step after the first, the previous endpoint code gives the true length $d_i$ of the current block, equal to the value used when prescribing that step. Thus whenever the same physical block start serves as such a source, the basic input in \eqref{eq:steps} is identical. Determinism gives one partial function on the block starts. This reasoning never assumes that a block is identified by its color.
+
+The basic runs give lists of $\ell+r$ endpoint colors, starting one position past each representative. Lemma~\ref{lem:walk} gives a total permutation $f$ and $\Read(f)=\Read(\beta)$. Each named block start now occurs as a source of a basic step after the first. In the extended runs the basic part from any such start has the very same action. The extension takes the next block, so the endpoint walks follow $\alpha f$. The same lemma gives $\Read(\alpha f)=\Read(S)$. Lemma~\ref{lem:grid} forces $f=\beta$.
+
+In particular each of the first $\ell$ basic endpoints is now identified by its length-$r$ window in the known permutation $\beta$. Each has a following step, including the $\ell$th. Hence for every $i$ we have a step from the known $s_i$ to the known $s_{\beta i}$ in each layer. We have used no entry guarantee for the first step.
+
+\paragraph{Recovering the individual jumps.}
+For the two hub layers, inverting the final $p$ counter steps gives \eqref{eq:hubs} on all sources. In a local layer fix a named basic step from $s_i$. Write $N_0=d_i-j+p$ for the number of zeros between the jumps and abbreviate the reference bit $\ep_{ij}$ to $b$. The reference reads $0110$ starting at offset
+\[
+               N_0-p-b-1=d_i-j-b-1
+\]
+in this middle stretch, counting from zero. The offset is nonnegative by $j+b\le d-1$, and the last bit is within the stretch since $p\ge3$. This includes the two latest possible landings, $j=d-1$ with a loop and $j=d-2$ with a forward step, when $d_i=d$. Both see the last bit of the next code but can miss its beginning.
+
+The same four outputs force the competitor to pass through some $s_x-1$ at this offset. Just before its second jump it is therefore at $s_x+p+b$. By the hub formula the step ends at $s_{\beta\alpha^{-1}x}$. Since the basic endpoint is $s_{\beta i}$, we obtain $x=\alpha i$. Inverting the $N_0$ middle counter steps gives $s_i+j+b$ as the first target. This recovers every local jump. All main 1-outputs have been observed at their named sources.
+
+\paragraph{Recovering the routes.}
+Finally replay the word from the root. At the first connector the source is known because the counter and all main jumps have already been recovered. Its 1-output is observed and its target is identified by the next $W$ zeros. This argument continues through all connectors and all remaining reserved positions. Even the last 1-target is followed by its full window.
+
+\subsection{Counting length and exceptions}
+Corollary~\ref{cor:few} gives $O(n/\log n)$ runs per layer. The sum of their lengths in steps is $2n+O(rn/\log n)=O(n)$ per layer. Each step and each advance to a connector costs $O(d)$. All $k-dn$ reserved positions cost $W+1$ each for routing. The total cost is therefore
+\[
+ k+W+O(nd^2)+(k-dn)(W+1)=O(kd)
+\]
+by \eqref{eq:slack}. In the linear order cut at a block start the only possible long cells are the wrap of the counter, the $2n$ hubs and the 1-cells at the $k-dn$ reserved positions. This gives \eqref{eq:budget}.
+
+All $2^{(d-3)n}$ choices of the free bits keep the counter, the root, the output function and the word fixed. Different choices change the input-labelled transition graph, since any rooted isomorphism fixes every position of the 0-cycle. Their responses are distinct by the checking property. This proves Proposition~\ref{prop:sparse}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For $t<2048k/\log k$ we have $\dd=\Omega(\log k)$, so Section~\ref{sec:path} suffices. Otherwise take $d=\lceil128k/(t+1)\rceil$. For all sufficiently large $k$, $40\le d\le\log k$ and $d=O(\dd)$. Every branch vertex is incident with a cell of span greater than one. Hence the number of branch vertices is at most twice the number of such cells. Twice the bound in \eqref{eq:budget} is at most
+\[
+                  2+(t+1)/32+482t/2048\le t .
+\]
+Deleting the sources of all such cells leaves bandwidth at most one. Proposition~\ref{prop:sparse} thus meets all three budgets simultaneously.
+\end{proof}

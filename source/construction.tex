@@ -1,0 +1,55 @@
+\section{Reusing distant transitions}\label{sec:construction}
+Suppose a cyclic counter is divided into blocks of about $d$ states. Testing every destination separately with a counter window of order $d\log k$ would cost order $kd\log k$, a logarithmic factor above our goal. We instead put two special transitions in each block, called hubs. Both point to the beginning of the same code word written on the counter. The code records a color and a length type. After verifying the hubs in groups, we use their known destinations to check the local transitions, also in groups. We reserve a small number of positions for routing between groups. Only jumps from these positions require a full counter window.
+
+\begin{proposition}\label{prop:sparse}
+For each sufficiently large $k$ and each integer $40\le d\le\log k$, there is a family of $k$-state machines and a single word that checks every member. Its length is $O(kd)$ with an absolute constant. In a common order of the states each member has at most
+\begin{equation}\label{eq:budget}
+           1+2k/d+241k/\log k
+\end{equation}
+cells of span greater than one. The family has $2^{\Omega(k)}$ distinct rooted input-labelled transition graphs and a fixed output function.
+\end{proposition}
+
+\subsection{The counter and its markers}
+Take the largest odd $m\ge3$ for which, writing $n=m^2$,
+\[
+                    dn(1+240/\log n)\le k.
+\]
+Uniformly in $d$ we have
+\begin{equation}\label{eq:slack}
+ n\sim k/d,\qquad k-dn=(240+o(1))k/\log k .
+\end{equation}
+Indeed $k/d\ge k/\log k$ tends to infinity, and the function $x(1+240/\log x)$ is eventually increasing with bounded derivative. The next odd square differs by $O(\sqrt n)$, so $k/d=n+240n/\log n+O(\sqrt n)$ and $\log n\sim\log k$.
+
+Take $X,\alpha,\beta,\chi,r$ from Lemma~\ref{lem:grid} and write $S=\alpha\beta$. We call the points of $X$ names, since each will label a block. For each cycle of each of $\beta,S$, choose a representative. On a cycle of length $\ell$ we will perform $\ell+r$ steps from that representative. Call this sequence a \emph{run}. Its last point, the terminal name, is fixed before the counter is built. The same representatives work in every layer below.
+
+Write $k-dn=3dM+\eta$ with $0\le \eta<3d$. Mark $M$ names including all terminal names. This is possible since $M\sim80n/\log n$ and $4\log 4100<80$ in Corollary~\ref{cor:few}. Set $d_i=d$ for unmarked names, $d_i=4d$ for marked names, and add $\eta$ to $d_i$ at one designated marked name. The lengths sum to $k$ and are all less than $7d$.
+
+Input 0 acts by a $k$-cycle. We use addition for movement on this counter. Place a start $s_i$ for each $i\in X$ so that $s_{\alpha i}=s_i+d_i$. The block of $i$ consists of the positions from $s_i$ to $s_{\alpha i}-1$. Immediately \emph{before} $s_i$ write a code $P_i$ of length $p=34$ on the 0-outputs. It begins with $1110$, followed by thirteen bits encoding $\chi(i)$ and two bits for the length type (unmarked, marked, designated), each of the fifteen bits followed by 0. Use any fixed numbering of the palette. Starting \emph{at} $s_i$ write $110$. Fill all remaining positions with zeros. The strings fit because $d_i-p\ge6$.
+
+The marker $1110$ locates code starts, occurring exactly at the positions $s_i-p$. The marker $0110$ locates block boundaries, occurring exactly at the positions $s_i-1$. Indeed the maximal runs of ones have lengths three at code starts, two at block starts, and one elsewhere when present. The last bit of a code is always zero. See Figure~\ref{fig:counter}.
+\input{layout}
+
+Put $W=7d(r+2)$. Every length-$W$ counter window contains at least $r$ consecutive complete codes. Their beginnings align in any two equal windows by the first marker. Let $P_i$ be the first complete code in the window. The colors of this code and the next $r-1$ codes determine $i$ by Lemma~\ref{lem:grid} applied to $\alpha$. Invertibility of the counter now identifies the start of the window.
+
+\subsection{The action of input 1}
+All 1-outputs are zero. The positions $s_i+j$ with $0\le j<d$ are the main positions, grouped into layers by $j$. The other $k-dn$ positions are reserved for routing. Write $J$ for the action of input 1. At the two hub layers define
+\begin{equation}\label{eq:hubs}
+          J(s_{\alpha i}+p+b)=s_{\beta i}-p \qquad (b=0,1).
+\end{equation}
+For fixed $b$ this map from the hub layer to code starts is bijective. For each other main layer $j$ define
+\[
+        J(s_i+j)=s_i+j+\ep_{ij},\qquad \ep_{ij}\in\{0,1\}.
+\]
+The bits $\ep_{ij}$ may be chosen freely except that $\ep_{i,d-1}=0$. In particular $j+\ep_{ij}\le d-1$.
+
+We realize a basic step from $s_i$ to $s_{\beta i}$ in each layer by using the word in the corresponding row of \eqref{eq:steps}.
+\begin{equation}\label{eq:steps}
+\begin{array}{ll}
+  \text{hub layer } j=p+b & 0^{d_i+j}\,1\,0^p,\\[2pt]
+  \text{local layer } j & 0^j\,1\,0^{d_i-j+p}\,1\,0^p .
+\end{array}
+\end{equation}
+The local step reaches $s_{\alpha i}+p+\ep_{ij}$ just before the second input 1. Either hub leads to the beginning of $P_{\beta i}$. Both words thus finish by reading $P_{\beta i}$. An extended step appends $0^{d_{\beta i}}$ to the basic step and ends at $s_{S i}$. In each layer perform a basic run for each $\beta$-cycle and an extended run for each $S$-cycle. All input lengths are calculated in advance. In particular the word is independent of the local bits.
+
+\input{routing}
+\input{recover}
