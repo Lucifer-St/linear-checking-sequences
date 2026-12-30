@@ -8,9 +8,9 @@ How much branching makes a short experiment possible? We may design both a binar
 
 For a specification with $k$ states and at most $t$ vertices of degree at least three in its underlying simple graph, the **minimum** checking length over allowed specifications and tests is
 
-$$
-B(k,t)=\Theta\!\left(k\min\left\{\log_2 k,\frac{k}{t+1}\right\}\right).
-$$
+```math
+B(k,t)=\Theta\left(k\min\left\lbrace\log_2 k,\frac{k}{t+1}\right\rbrace\right).
+```
 
 The bounds are uniform for $0\le t\le 2k$ as $k$ grows. The same order holds when deleting at most $t$ vertices leaves bounded bandwidth, or when all but $t$ transitions have bounded span in a common ordering. These restrictions apply only to the specification.
 
