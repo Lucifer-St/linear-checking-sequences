@@ -1,8 +1,8 @@
 # Checking Binary Mealy Machines with Few Branch Vertices
 
-**Xingyun Liu** · Author preprint · Version 2 · December 2026
+**Xingyun Liu** · Author preprint · Version 3 · December 2026
 
-[Read the paper](Liu-Checking-Binary-Mealy-Machines-v2.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.25773020) · [LaTeX](source/main.tex) · [Reproduce the checks](REPRODUCE.md) · [Bibliography](source/refs.bib)
+[Read the paper](Liu-Checking-Binary-Mealy-Machines-v3.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25828997) · [LaTeX](source/main.tex) · [Reproduce the checks](REPRODUCE.md) · [Bibliography](source/refs.bib)
 
 How much branching makes a short experiment possible? We may design both a binary Mealy machine and a single input word. Its response must identify the entire rooted table up to isomorphism, against **every** implementation with at most as many states. There are no resets, and we do not observe the final state.
 
@@ -33,13 +33,16 @@ The proofs of the asymptotic bounds are in the paper. Lean 4.36.0 covers [the gr
 
 | Version | Main contribution |
 | --- | --- |
+| [v3](https://doi.org/10.5281/zenodo.25828997) | A two-state example showing why transition coverage is insufficient, the consequence for subexponential lists of candidates, and expanded verification and author disclosures. The main theorems are unchanged. |
 | [v2](https://doi.org/10.5281/zenodo.25773020) | Matching bounds throughout the structural budget range, a multiplicity theorem for short records, an excluded-minor bound for low ambiguity, and a family varying destinations with fixed outputs |
 | [v1](https://doi.org/10.5281/zenodo.25738488) | Unrestricted linear bounds including the constants, the colored-cycle argument, and earlier results for bounded bandwidth and planar graphs |
 
 Version 1 appeared under the title [Linear Checking Sequences for Families of Binary Mealy Machines](Liu-Linear-Checking-Sequences.pdf). Its [original repository snapshot](https://github.com/Lucifer-St/linear-checking-sequences/tree/ea56475ada484910b37cea40eb6eedadb15f99a4) preserves the original layout. Its code and TeX are also under [v1/](v1/). Use that version for the unrestricted constant estimates.
 
-> Xingyun Liu. *Checking Binary Mealy Machines with Few Branch Vertices*. Author preprint, version 2. Zenodo, 2026. [doi:10.5281/zenodo.25773020](https://doi.org/10.5281/zenodo.25773020).
+> Xingyun Liu. *Checking Binary Mealy Machines with Few Branch Vertices*. Author preprint, version 3. Zenodo, 2026. [doi:10.5281/zenodo.25828997](https://doi.org/10.5281/zenodo.25828997).
 
-Run pdfLaTeX three times on main.tex in [source/](source/) using the supplied bibliography. Run BibTeX after the first pass if you change the references. See the [reproduction guide](REPRODUCE.md) for the Python tests and optional Lean replay.
+The [16-page v2 preprint](Liu-Checking-Binary-Mealy-Machines-v2.pdf) and its [source snapshot](https://github.com/Lucifer-St/linear-checking-sequences/tree/v2.0.0) remain available. The reproduction archive is unchanged and retains its name, `Liu-Reproduction-v2.zip`.
+
+With the elsarticle package installed, run pdfLaTeX three times on main.tex in [source/](source/) using the supplied bibliography. Run BibTeX after the first pass if you change the references. See the [reproduction guide](REPRODUCE.md) for the Python tests and optional Lean replay.
 
 Copyright © 2026 Xingyun Liu. The author reserves rights to the text, figures and TeX sources. The Python and Lean code is available under [Apache 2.0](LICENSE). See [RIGHTS.md](RIGHTS.md).

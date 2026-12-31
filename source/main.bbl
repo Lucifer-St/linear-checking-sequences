@@ -1,88 +1,75 @@
 \begin{thebibliography}{10}
-
-\bibitem{ast}
-Noga Alon, Paul Seymour, and Robin Thomas.
-\newblock A separator theorem for nonplanar graphs.
-\newblock {\em J. Amer. Math. Soc.}, 3(4):801--808, 1990.
-
-\bibitem{beame}
-Paul Beame, Allan Borodin, Prabhakar Raghavan, Walter~L. Ruzzo, and Martin Tompa.
-\newblock Time-space tradeoffs for undirected graph traversal by graph automata.
-\newblock {\em Inform. and Comput.}, 130(2):101--129, 1996.
-
-\bibitem{brt}
-Allan Borodin, Walter~L. Ruzzo, and Martin Tompa.
-\newblock Lower bounds on the length of universal traversal sequences.
-\newblock {\em J. Comput. System Sci.}, 45(2):180--203, 1992.
-
-\bibitem{fujiwara}
-H.~Fujiwara and K.~Kinoshita.
-\newblock Design of diagnosable sequential machines utilizing extra outputs.
-\newblock {\em IEEE Trans. Comput.}, C-23(2):138--145, 1974.
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
 
 \bibitem{hennie}
-F.~C. Hennie.
-\newblock Fault detecting experiments for sequential circuits.
-\newblock In {\em Proceedings of the Fifth Annual Symposium on Switching Circuit Theory and Logical Design}, pages 95--110. IEEE, 1964.
-
-\bibitem{hierons}
-Robert~M. Hierons and Hasan Ural.
-\newblock Optimizing the length of checking sequences.
-\newblock {\em IEEE Trans. Comput.}, 55(5):618--629, 2006.
-
-\bibitem{holborow}
-C.~E. Holborow.
-\newblock An improved bound on the length of checking experiments for sequential machines with counter cycles.
-\newblock {\em IEEE Trans. Comput.}, C-21(6):597--598, 1972.
-
-\bibitem{jourdan}
-Guy-Vincent Jourdan, Hasan Ural, H{\"u}sn{\"u} Yenig{\"u}n, and Ji~Chao Zhang.
-\newblock Lower bounds on lengths of checking sequences.
-\newblock {\em Formal Aspects Comput.}, 22(6):667--679, 2010.
-
-\bibitem{kgk}
-V.~B. Kudryavtsev, I.~S. Grunskii, and V.~A. Kozlovskii.
-\newblock Analysis and synthesis of abstract automata.
-\newblock {\em Fundam. Prikl. Mat.}, 15(4):101--175, 2009.
-\newblock In Russian, \url{https://www.mathnet.ru/eng/fpm1240}. English translation in J. Math. Sci., 169 (2010), pp.~481--532, \href{https://doi.org/10.1007/s10958-010-0058-z}{doi:10.1007/s10958-010-0058-z}.
+F.~C. Hennie, Fault detecting experiments for sequential circuits, in: Proceedings of the Fifth Annual Symposium on Switching Circuit Theory and Logical Design, IEEE, 1964, pp. 95--110.
+\newblock \href {https://doi.org/10.1109/SWCT.1964.8} {\path{doi:10.1109/SWCT.1964.8}}.
 
 \bibitem{lee}
-David Lee and Mihalis Yannakakis.
-\newblock Principles and methods of testing finite state machines---a survey.
-\newblock {\em Proc. IEEE}, 84(8):1090--1123, 1996.
-
-\bibitem{vone}
-Xingyun Liu.
-\newblock Linear checking sequences for families of binary {Mealy} machines.
-\newblock Zenodo preprint, version 1, 2026.
-\newblock \url{https://doi.org/10.5281/zenodo.25738488}.
-
-\bibitem{lab}
-{Lucifer-St}.
-\newblock {Goldbach Machine Lab}, version 1.0.0.
-\newblock Software and technical report, \url{https://github.com/Lucifer-St/goldbach-machine-lab/tree/v1.0.0}, 2026.
-
-\bibitem{brown73}
-{MIT Libraries}.
-\newblock Catalogue record for {Kenneth Michael Brown}, {Checking sequences for permutation machines}.
-\newblock {M.S.} thesis, {MIT} Department of Electrical Engineering, 1973.
-\newblock \href{https://mit.alma.exlibrisgroup.com/view/sru/01MIT_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id=990005694040106761}{{MMS} 990005694040106761}, {OCLC} 24347715.
-
-\bibitem{brown72}
-{MIT Libraries}.
-\newblock Catalogue record for {Kenneth Michael Brown}, {Minimum length checking sequences for finite state machines}.
-\newblock {B.S.} thesis, {MIT} Department of Electrical Engineering, 1972.
-\newblock \href{https://mit.alma.exlibrisgroup.com/view/sru/01MIT_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id=990005551810106761}{{MMS} 990005551810106761}, {OCLC} 24272066.
+D.~Lee, M.~Yannakakis, Principles and methods of testing finite state machines---a survey, Proc. IEEE 84~(8) (1996) 1090--1123.
+\newblock \href {https://doi.org/10.1109/5.533956} {\path{doi:10.1109/5.533956}}.
 
 \bibitem{petrenko}
-Alexandre Petrenko, Florent Avellaneda, Roland Groz, and Catherine Oriat.
-\newblock From passive to active {FSM} inference via checking sequence construction.
-\newblock In Nina Yevtushenko, Ana~Rosa Cavalli, and H{\"u}sn{\"u} Yenig{\"u}n, editors, {\em Testing Software and Systems ({ICTSS} 2017)}, volume 10533 of {\em Lecture Notes in Computer Science}, pages 126--141. Springer, 2017.
+A.~Petrenko, F.~Avellaneda, R.~Groz, C.~Oriat, From passive to active {FSM} inference via checking sequence construction, in: N.~Yevtushenko, A.~R. Cavalli, H.~Yenig{\"u}n (Eds.), Testing Software and Systems ({ICTSS} 2017), Vol. 10533 of Lecture Notes in Computer Science, Springer, 2017, pp. 126--141.
+\newblock \href {https://doi.org/10.1007/978-3-319-67549-7_8} {\path{doi:10.1007/978-3-319-67549-7_8}}.
 
 \bibitem{mac}
-{Project MAC}.
-\newblock {Progress Report IX, July 1971 to July 1972}.
-\newblock {DTIC} AD0756689, Massachusetts Institute of Technology, February 1973.
-\newblock Section~{IX}, ``Theory of Automata'' (F.~C. Hennie), pp.~109, 117, 122.
+{Project MAC}, {Progress Report IX, July 1971 to July 1972}, {DTIC} AD0756689, Massachusetts Institute of Technology, section~{IX}, ``Theory of Automata'' (F.~C. Hennie), pp.~109, 117, 122 (February 1973).
+
+\bibitem{brown72}
+{MIT Libraries}, Catalogue record for {Kenneth Michael Brown}, {Minimum length checking sequences for finite state machines}, {B.S.} thesis, {MIT} Department of Electrical Engineering, \href{https://mit.alma.exlibrisgroup.com/view/sru/01MIT_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id=990005551810106761}{{MMS} 990005551810106761}, {OCLC} 24272066. Accessed December 29, 2026 (1972).
+
+\bibitem{brown73}
+{MIT Libraries}, Catalogue record for {Kenneth Michael Brown}, {Checking sequences for permutation machines}, {M.S.} thesis, {MIT} Department of Electrical Engineering, \href{https://mit.alma.exlibrisgroup.com/view/sru/01MIT_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id=990005694040106761}{{MMS} 990005694040106761}, {OCLC} 24347715. Accessed December 29, 2026 (1973).
+
+\bibitem{kgk}
+V.~B. Kudryavtsev, I.~S. Grunskii, V.~A. Kozlovskii, Analysis and synthesis of abstract automata, Fundam. Prikl. Mat. 15~(4) (2009) 101--175, in Russian, \url{https://www.mathnet.ru/eng/fpm1240}. Accessed December 29, 2026. English translation in J. Math. Sci., 169 (2010), pp.~481--532, \href{https://doi.org/10.1007/s10958-010-0058-z}{doi:10.1007/s10958-010-0058-z}.
+
+\bibitem{holborow}
+C.~E. Holborow, An improved bound on the length of checking experiments for sequential machines with counter cycles, IEEE Trans. Comput. C-21~(6) (1972) 597--598.
+\newblock \href {https://doi.org/10.1109/TC.1972.5009016} {\path{doi:10.1109/TC.1972.5009016}}.
+
+\bibitem{hierons}
+R.~M. Hierons, H.~Ural, Optimizing the length of checking sequences, IEEE Trans. Comput. 55~(5) (2006) 618--629.
+\newblock \href {https://doi.org/10.1109/TC.2006.80} {\path{doi:10.1109/TC.2006.80}}.
+
+\bibitem{jourdan}
+G.-V. Jourdan, H.~Ural, H.~Yenig{\"u}n, J.~C. Zhang, Lower bounds on lengths of checking sequences, Formal Aspects Comput. 22~(6) (2010) 667--679.
+\newblock \href {https://doi.org/10.1007/s00165-009-0135-6} {\path{doi:10.1007/s00165-009-0135-6}}.
+
+\bibitem{fujiwara}
+H.~Fujiwara, K.~Kinoshita, Design of diagnosable sequential machines utilizing extra outputs, IEEE Trans. Comput. C-23~(2) (1974) 138--145.
+\newblock \href {https://doi.org/10.1109/T-C.1974.223876} {\path{doi:10.1109/T-C.1974.223876}}.
+
+\bibitem{vone}
+X.~Liu, Linear checking sequences for families of binary {Mealy} machines, Zenodo preprint, version 1 (2026).
+\newblock \href {https://doi.org/10.5281/zenodo.25738488} {\path{doi:10.5281/zenodo.25738488}}.
+
+\bibitem{vtwo}
+X.~Liu, Checking binary {Mealy} machines with few branch vertices, Zenodo preprint, version 2 (2026).
+\newblock \href {https://doi.org/10.5281/zenodo.25773020} {\path{doi:10.5281/zenodo.25773020}}.
+
+\bibitem{brt}
+A.~Borodin, W.~L. Ruzzo, M.~Tompa, Lower bounds on the length of universal traversal sequences, J. Comput. System Sci. 45~(2) (1992) 180--203.
+\newblock \href {https://doi.org/10.1016/0022-0000(92)90046-L} {\path{doi:10.1016/0022-0000(92)90046-L}}.
+
+\bibitem{beame}
+P.~Beame, A.~Borodin, P.~Raghavan, W.~L. Ruzzo, M.~Tompa, Time-space tradeoffs for undirected graph traversal by graph automata, Inform. and Comput. 130~(2) (1996) 101--129.
+\newblock \href {https://doi.org/10.1006/inco.1996.0085} {\path{doi:10.1006/inco.1996.0085}}.
+
+\bibitem{ast}
+N.~Alon, P.~Seymour, R.~Thomas, A separator theorem for nonplanar graphs, J. Amer. Math. Soc. 3~(4) (1990) 801--808.
+\newblock \href {https://doi.org/10.1090/S0894-0347-1990-1065053-0} {\path{doi:10.1090/S0894-0347-1990-1065053-0}}.
+
+\bibitem{lab}
+{Lucifer-St}, {Goldbach Machine Lab}, version 1.0.0 {[software]}, Software and technical report, \url{https://github.com/Lucifer-St/goldbach-machine-lab/tree/v1.0.0}, accessed December 29, 2026 (2026).
+
+\bibitem{replay}
+X.~Liu, Reproduction materials for {Checking Binary Mealy Machines with Few Branch Vertices} {[software]}, Zenodo, version 2, file \texttt{Liu-Reproduction-v2.zip}, source at \url{https://github.com/Lucifer-St/linear-checking-sequences/tree/v2.0.0}. Accessed December 29, 2026 (2026).
+\newblock \href {https://doi.org/10.5281/zenodo.25773020} {\path{doi:10.5281/zenodo.25773020}}.
 
 \end{thebibliography}

@@ -1,22 +1,35 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[preprint,12pt,number,nopreprintline]{elsarticle}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1.12in,headheight=16pt,headsep=20pt]{geometry}
-\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,graphicx}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype,graphicx}
 \usepackage[hidelinks]{hyperref}
 \input{common}
-\newcommand{\OurStyle}{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newenvironment{keywords}{\par\smallskip\noindent\small\textbf{Keywords.} }{\par}
-\newenvironment{MSCcodes}{\par\smallskip\noindent\small\textbf{MSC codes.} }{\par}
-\pagestyle{myheadings}
-\markright{\small\scshape Checking binary Mealy machines with few branch vertices}
-\title{\bfseries Checking Binary Mealy Machines\\with Few Branch Vertices\thanks{\Prior}}
-\author{\PaperAuthor}
-\date{\small Preprint, version 2 --- December 2026}
 \begin{document}
-\input{body}
+\begin{frontmatter}
+\title{Checking Binary Mealy Machines\\with Few Branch Vertices}
+\author{\PaperAuthor}
+\address{Independent researcher}
+\nonumnote{Author preprint, version 3. December 2026.}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\begin{keyword}
+Mealy machines \sep Checking sequences \sep Finite-state testing \sep
+Graph bandwidth \sep Permutation reconstruction \sep Graph separators
+\end{keyword}
+\end{frontmatter}
+\input{intro}
+\input{switch}
+\input{path}
+\input{cycles}
+\input{construction}
+\input{discussion}
+\begingroup
+\raggedright
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\endgroup
 \end{document}

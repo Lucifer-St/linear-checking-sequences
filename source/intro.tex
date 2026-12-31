@@ -1,5 +1,9 @@
 \section{Introduction}\label{sec:intro}
-Suppose we want to certify a finite machine from a single input word and its response. We are free to design both the machine and the word, but the record must exclude every different implementation within the state bound, up to renaming states. How much does the geometry of the machine constrain this design?
+A machine receives a word one letter at a time and emits one bit per letter. The observer sees the inputs and outputs, but neither the state sequence nor the final state. What can a single such record certify about the machine? A test that misses a transition leaves its output undetermined. Even when every transition is exercised, distinct machines can explain the observations by assigning different states to the same positions of the record.
+
+For example, take two states $A,B$ and start in $A$. In the first machine, input 0 swaps the states and input 1 fixes them. In the second, interchange these two actions. In both machines, only input 0 at $B$ produces output 1. The word $0101$ exercises all four state-input pairs in each machine and gives the same response $0010$. The machines are distinguishable by $00$ and cannot be isomorphic. In fact, the two states of each machine are already distinguished by the single letter 0.
+
+We study the shortest record that rules out every alternative implementation within a state bound, up to renaming states. We are free to design the specification as well as the input word. This freedom isolates a question about the information one experiment can convey. Which features of the transition graph make a short certificate possible?
 
 Consider a machine whose transitions join only neighbors on a path or stay in place. To detect a possible exchange of transitions between two distant intervals, the test may have to enter those intervals many times. Long transitions can save work by carrying information about many local edges. How many departures from a path does it take to change the order of the shortest possible test?
 
@@ -30,8 +34,8 @@ Deletion affects only the graph condition. The experiment still runs on the enti
 \begin{theorem}[Cost of limited branching]\label{thm:main}
 Put $\rho(k,t)=\min\{\log k,k/(t+1)\}$. Uniformly over the integers $0\le t\le 2k$, as $k\to\infty$,
 \[
- B(k,t)=\Theta(k\dd),\qquad
- D_w(k,t)=\Theta_w(k\dd),\qquad S_w(k,t)=\Theta_w(k\dd)
+ B(k,t)=\Theta(k\dd),\quad
+ D_w(k,t)=\Theta_w(k\dd),\quad S_w(k,t)=\Theta_w(k\dd)
 \]
 for each fixed $w\ge1$. For $t\ge 2048 k/\log k$ the upper bounds hold simultaneously for a family of $2^{\Omega(k)}$ different rooted input-labelled transition graphs, with one common output function and one common input word. Each member has its own response.
 \end{theorem}
@@ -48,6 +52,8 @@ For each fixed $w\ge1$ there are constants $a_w,b_w>0$ such that for all suffici
 The bound also applies to words that leave some cells unused.
 \end{theorem}
 
+Allowing a short list of candidates does not change the order of the minimum length. To see this, fix any positive integer bound $\ell(k)$ with $\log\ell(k)=o(k)$. Require that at most $\ell(k)$ rooted isomorphism classes on at most $k$ states produce the record. Since $\dd\le\log k$, Theorem~\ref{thm:list} gives at least $2^{b_w k}$ classes on exactly $k$ states below its threshold. This exceeds $\ell(k)$ for all sufficiently large $k$. The checking words in Theorem~\ref{thm:main} give the upper bound with a list of size one.
+
 There is a further obstruction even when the number of branch vertices is unrestricted. If $G(M)$ excludes a fixed minor, the checking length is at least $(1/2-o(1))k\log\log k$ (Corollary~\ref{cor:minor}). This applies, for example, to all planar specifications.
 
 \subsection{Earlier results}
@@ -57,7 +63,7 @@ The minimum over specifications has historical precedents. A 1973 report~\cite[S
 
 With binary outputs, distinguishing $k$ states by their responses to a common input requires at least $\lceil\log k\rceil$ letters. Paying for a separate such window after every transition would already cost order $k\log k$. Counter cycles are classical~\cite{holborow}, as are constructions that share parts of distinguishing sequences~\cite{hierons}. Bounds for methods that require distinguishing sequences~\cite{jourdan} do not imply a lower bound for arbitrary words. Also, fault models that preserve output observability can make transition coverage with a short continuation sufficient~\cite[Condition~3 and Theorem~5]{fujiwara}. Here the competitor need not preserve such a property.
 
-Two endpoint results appear in the author's preprint~\cite{vone}. That work gives a linear upper bound with no structural restriction and a lower bound of order $k\log k$ for fixed bandwidth. We reuse its permutation construction and its idea of comparing parts of one specification. Here we determine the dependence on $t$ between these extremes. Theorem~\ref{thm:list} quantifies the ambiguity of a short record, and the new construction reuses a sparse set of transitions across many tests. In particular, the exponential family in Theorem~\ref{thm:main} varies destinations while keeping the output function fixed. The earlier families varied outputs. We do not optimize the unrestricted linear constant here.
+The first version of this work~\cite{vone} gives two endpoint results. It gives a linear upper bound with no structural restriction and a lower bound of order $k\log k$ for fixed bandwidth. We reuse its permutation construction and its idea of comparing parts of one specification. Here we determine the dependence on $t$ between these extremes. Theorem~\ref{thm:list} quantifies the ambiguity of a short record, and the new construction reuses a sparse set of transitions across many tests. In particular, the exponential family in Theorem~\ref{thm:main} varies destinations while keeping the output function fixed. The earlier families varied outputs. The first version also contains a planar lower bound. Here Corollary~\ref{cor:minor} treats any fixed excluded minor and allows some ambiguity in the record. We do not optimize the unrestricted linear constant here. The main theorems of this article are available in the second preprint version~\cite{vtwo}.
 
 \subsection{Proof strategy}
 If two positions of the path visit distinct states in one realization and the same state in another, the two realizations cannot be isomorphic. Section~\ref{sec:switch} uses such coincidences to recover a pairing of pieces of the original machine. Counting the possible pairings proves the lower bounds, first by cutting a linear order into intervals and then, for the minor exclusion result, by separating the graph into small components.

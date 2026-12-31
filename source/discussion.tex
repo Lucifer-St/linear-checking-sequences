@@ -3,8 +3,29 @@ The extremal law concerns identification from a single input word and its respon
 
 The branch budget has two limitations. First, the graph obtained by ignoring loops and merging edges does not retain all the variation in the family in Theorem~\ref{thm:main}. A local jump to the next position can trace an existing counter edge. We distinguish graphs with their input labels. Second, graph classes with many branch vertices can still have small separators. Even for planar graphs, the lower bound in Corollary~\ref{cor:minor} and the path upper bound leave a gap between $k\log\log k$ and $k\log k$. What is the correct order for this class? A separate question is whether the exponent in Theorem~\ref{thm:list} gives the correct minimum ambiguity below the checking threshold.
 
-\paragraph{Verification.}
-The supporting code checks finite instances by reconstructing the rooted table from the input and response. These finite instances test the encoding and the experiment at fixed block sizes chosen independently of \eqref{eq:slack}. Lean proofs cover the grid lemma and parts of the switching and recovery arguments under explicit hypotheses. The full counting and asymptotic arguments rely on the proofs in the text.
+\subsection{Computation and verification}
+The proof uses no experimental estimates. The accompanying programs~\cite{replay} have two purposes. They test whether the proposed records can be decoded without the hidden states and whether deliberately weakened constructions fail in the predicted way.
 
-\section*{Disclosure on AI Use}
-OpenAI Codex contributed extensively to the research, including the constructions, proofs, literature searches, counterexample searches, computer checks, diagram code and drafting of the manuscript. Additional AI reviews examined the reasoning. Google Gemini (Neon) and Claude Opus 5.5 reviewed the English exposition only. The examples are synthetic. The authors assume responsibility for all content.
+In the path examples, a search on state bounds from 2 to 6 assigns state names in order of first occurrence. Each example has one compatible table up to renaming. A second test realizes all 764 partial pairings of eight blocks on a fixed 17-state machine. Their responses agree, and their source-position equality relations distinguish the pairings. In the sparse construction a decoder receives only the state bound and the two words. It recovers three tables at each of two state counts, 5,159 and 12,556. These examples use fixed block parameters outside the asymptotic choice in \eqref{eq:slack}. In the smaller example, removing the boundary markers can make a loop indistinguishable from a forward jump over the entire test. This checks the role of the marker in Section~\ref{sec:construction}.
+
+The archive includes the exact test inputs to the generators, expected results and instructions for running the tests with Python 3.10 or later. Lean 4.36.0 verifies the colored-cycle construction, recovery of pairings under the stated compatibility and parity assumptions, and identification under explicit counter, layout and schedule hypotheses. The counting estimates, construction of schedules for the full parameter range and asymptotic analysis are proved in the text.
+
+\paragraph{Use of AI in the research}
+At the author's direction, OpenAI Codex (GPT-6, December 2026) developed candidate constructions and mathematical arguments, drafted proofs, searched for counterexamples and related work, and wrote the Python programs and Lean formalizations. Separate Codex sessions examined the arguments for gaps. The examples are synthetic. The mathematical proofs and the archived tests can be checked without access to a language model.
+
+\section*{Data and code availability}
+The experiments, expected results, Lean sources and replay instructions are publicly available in the file \texttt{Liu-Reproduction-v2.zip} of the versioned Zenodo record~\cite{replay}. The same sources are available under \href{https://github.com/Lucifer-St/linear-checking-sequences/tree/v2.0.0}{GitHub tag \texttt{v2.0.0}}.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Xingyun Liu}\quad Conceptualization, Methodology, Investigation, Writing -- review \& editing.
+
+Liu chose the unique identification problem and shaped the algorithmic approach. He directed the search for explicit checking words alongside lower bounds based on alternative realizations. He proposed studying the order of visits along an entire run and asking how a small number of exceptions affects uniqueness. He also directed the revision around the dependence of checking length on the transition graph.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+The author used OpenAI Codex (GPT-6) extensively to draft, organize and revise the manuscript and to write the \LaTeX{} code for the explanatory diagram. Google Gemini 4 Neon and Anthropic Claude Opus 5.5 reviewed the English exposition of an earlier draft. The author set the scope of the revisions, requested independent checks of the arguments and takes responsibility for the content.
